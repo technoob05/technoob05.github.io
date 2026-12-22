@@ -39,6 +39,47 @@
     #4\\[1pt]
     \textcolor{primarycolor}{\textbf{My role:}} #5%
 }
+\newif\ifagentsfirst
+\providecommand{\cvvariant}{general}
+\newcommand{\perceptionblock}{\subsection*{Robust visual perception for drones}
+\begin{itemize}[label={},labelwidth=0pt,labelsep=0pt, itemsep=5pt]
+    \pub{Wasserstein-Barycenter Parts for Robust Visual Retrieval (WBPrior)}
+    {\textbf{ICLR 2027}, accepted 17 December 2026 \quad \faStar\ \textbf{First author}}
+    {\textbf{D. S. D. Minh}, C.-N. Tran, T.-K. Huynh, P.-H. Pham, P. Q. Nguyen Lam, Long Tran-Thanh}
+    {Part-based retrieval keeps only the mean of each image part and loses accuracy on corrupted images. Representing each part as a Wasserstein barycenter of Gaussians removes this loss in a controlled study, and the same plug-in head improves the robustness of seven published cross-view retrievers.}
+    {proposed the idea, derived the method, wrote the code, ran the experiments, wrote the paper and led the rebuttal.}
+    \pub{Weather-Robust Cross-View Geo-Localization via Prototype-Based Semantic Part Discovery (SkyPart)}
+    {\textbf{NeurIPS 2026}, main track \quad \href{https://arxiv.org/abs/2605.11654}{arXiv:2605.11654} \quad \faStar\ \textbf{Co-first author}, listed second}
+    {C.-N. Tran, \textbf{D. S. D. Minh}, T.-K. Huynh, P. Q. Nguyen Lam, P.-H. Pham, Long Tran-Thanh}
+    {A drone without satellite navigation locates itself by matching learned semantic parts, such as roads, against a satellite map. With 27M parameters it gives the best single-pass recall among compared methods on SUES-200, University-1652 and DenseUAV, and its margin grows under ten simulated weather conditions.}
+    {proposed the semantic-part idea, wrote the model and training loss, ran the experiments on three benchmarks and ten weather conditions, and co-wrote the paper and the rebuttal.}
+\end{itemize}
+
+}
+\newcommand{\agentsblock}{\subsection*{Language-model agents: behaviour and alignment}
+\begin{itemize}[label={},labelwidth=0pt,labelsep=0pt, itemsep=5pt]
+    \pub{Training-Free Cultural Alignment of Large Language Models via Persona Disagreement (DISCA)}
+    {\textbf{NeurIPS 2026}, main track \quad \href{https://arxiv.org/abs/2605.10843}{arXiv:2605.10843} \quad \faStar\ \textbf{Co-first author}, listed first}
+    {\textbf{D. S. D. Minh}, T.-K. Huynh, T. Nguyen, C.-N. Tran, P.-H. Pham, P. Q. Nguyen Lam, The Anh Han, Long Tran-Thanh}
+    {Disagreement among personas built from World Values Survey data sets how strongly to correct a frozen model, with no retraining. On a 20-country moral-preference benchmark, distance to human preferences falls on all seven models tested, by 10 to 24\% on six of them.}
+    {proposed the persona-disagreement idea and method, designed and ran the experiments, wrote the paper and answered the reviewers.}
+    \pub{Cooperation Without Adaptation: LLM Agents in a Collective-Risk Dilemma}
+    {\textbf{AAMAS 2027}, main track (Proceedings), accepted December 2026 \quad \href{https://arxiv.org/abs/2610.22882}{arXiv:2610.22882} \quad \faStar\ \textbf{Co-first author}, listed second}
+    {T.-K. Huynh, \textbf{D. S. D. Minh}, C.-N. Tran, P.-H. Pham, P. Q. Nguyen Lam, Le Hong Trang, The Anh Han}
+    {Five production models give about the same share to a common pool at every level of risk, even when they can name the action that pays more.}
+    {built the game harness and ran the five models, carried out the evolutionary selection analysis, and wrote the paper.}
+    \pub{Payoff Scaling Shapes Cooperation in LLM Agents across Languages}
+    {\textbf{\textit{Interface Focus}}, Royal Society, accepted November 2026 (in press) \quad \href{https://arxiv.org/abs/2601.19082}{arXiv:2601.19082} \quad \faStar\ \textbf{Co-first author}, listed second}
+    {T.-K. Huynh, \textbf{D. S. D. Minh}, et al., The Anh Han}
+    {Across 12,000 agent pairs in five languages, agents in a repeated Prisoner's Dilemma cooperate more as the stakes grow, against game-theoretic predictions.}
+    {designed the payoff-scaling and prompt-language experiments, wrote the paper and led the revision after peer review.}
+\end{itemize}
+
+}
+\def\tmpsmu{smu}\def\tmprob{robotics}\edef\tmpv{\cvvariant}
+\ifx\tmpv\tmpsmu\agentsfirsttrue\newcommand{\summarytext}{I study how AI agents make decisions when other agents and people depend on them, and how to make those decisions safe. Using evolutionary game theory, I test whether language-model agents respond to incentives, risk and partners, and I correct their decisions without retraining. I also build drone perception that stays reliable under weather and image damage, which shows me how decisions degrade when inputs do. The question I want to pursue in a PhD: how should an agent change its decision according to the stakes and to how much it can trust what it observes?}
+\else\ifx\tmpv\tmprob\newcommand{\summarytext}{I build perception that robots can rely on, and I study how AI decisions should change when that perception fails. My first-author work makes drone visual localisation robust to weather and image damage, and I work on edge AI for drones in industry. My work on language-model agents shows that their decisions often ignore what is at stake, and how to correct them without retraining. The question I want to pursue in a PhD: can a robot's planner tell when its perception is unreliable, and change its decision according to what is at stake?}
+\else\newcommand{\summarytext}{I study how AI systems change their behaviour when their situation changes, and how to make that change safe. With language-model agents, I test whether decisions follow incentives, partners and culture, and correct them without retraining. With drone perception, I build visual retrieval that keeps working when weather or image damage changes what the camera sees. The question I want to pursue in a PhD joins the two: can a robot's planner tell when its perception is unreliable, and change its decision according to what is at stake?}\fi\fi
 \begin{document}
 
 {\centering
@@ -53,44 +94,13 @@ Final-year undergraduate in Artificial Intelligence, VNUHCM University of Scienc
 \vspace{4pt}
 
 \section*{SUMMARY}
-I study how AI systems change their behaviour when their situation changes, and how to make that change safe. With language-model agents, I test whether decisions follow incentives, partners and culture, and correct them without retraining. With drone perception, I build visual retrieval that keeps working when weather or image damage changes what the camera sees. The question I want to pursue in a PhD joins the two: can a robot's planner tell when its perception is unreliable, and change its decision according to what is at stake?
+\summarytext
 
 \section*{SELECTED PUBLICATIONS}
 {\small
 \textit{Papers on which I am first author or co-first author (equal contribution). Full list on \href{https://scholar.google.com/citations?user=CfnK0icAAAAJ}{Google Scholar}.}
 
-\subsection*{Robust visual perception for drones}
-\begin{itemize}[label={},labelwidth=0pt,labelsep=0pt, itemsep=5pt]
-    \pub{Wasserstein-Barycenter Parts for Robust Visual Retrieval (WBPrior)}
-    {\textbf{ICLR 2027}, accepted 17 December 2026 \quad \faStar\ \textbf{First author}}
-    {\textbf{D. S. D. Minh}, C.-N. Tran, T.-K. Huynh, P.-H. Pham, P. Q. Nguyen Lam, Long Tran-Thanh}
-    {Part-based retrieval keeps only the mean of each image part and loses accuracy on corrupted images. Representing each part as a Wasserstein barycenter of Gaussians removes this loss in a controlled study, and the same plug-in head improves the robustness of seven published cross-view retrievers.}
-    {proposed the idea, derived the method, wrote the code, ran the experiments, wrote the paper and led the rebuttal.}
-    \pub{Weather-Robust Cross-View Geo-Localization via Prototype-Based Semantic Part Discovery (SkyPart)}
-    {\textbf{NeurIPS 2026}, main track \quad \href{https://arxiv.org/abs/2605.11654}{[arXiv]} \quad \faStar\ \textbf{Co-first author}, listed second}
-    {C.-N. Tran, \textbf{D. S. D. Minh}, T.-K. Huynh, P. Q. Nguyen Lam, P.-H. Pham, Long Tran-Thanh}
-    {A drone without satellite navigation locates itself by matching learned semantic parts, such as roads, against a satellite map. With 27M parameters it leads single-pass results on three benchmarks, and its margin grows under ten simulated weather conditions.}
-    {proposed the semantic-part idea, wrote the model and training loss, ran the experiments on three benchmarks and ten weather conditions, and co-wrote the paper and the rebuttal.}
-\end{itemize}
-
-\subsection*{Language-model agents: behaviour and alignment}
-\begin{itemize}[label={},labelwidth=0pt,labelsep=0pt, itemsep=5pt]
-    \pub{Training-Free Cultural Alignment of Large Language Models via Persona Disagreement (DISCA)}
-    {\textbf{NeurIPS 2026}, main track \quad \href{https://arxiv.org/abs/2605.10843}{[arXiv]} \quad \faStar\ \textbf{Co-first author}, listed first}
-    {\textbf{D. S. D. Minh}, T.-K. Huynh, T. Nguyen, C.-N. Tran, P.-H. Pham, P. Q. Nguyen Lam, The Anh Han, Long Tran-Thanh}
-    {Disagreement among personas built from World Values Survey data sets how strongly to correct a frozen model, with no retraining. Across 20 countries, cultural misalignment falls by 10 to 24\% relative to the unadjusted model.}
-    {proposed the persona-disagreement idea and method, designed and ran the experiments, wrote the paper and answered the reviewers.}
-    \pub{Cooperation Without Adaptation: LLM Agents in a Collective-Risk Dilemma}
-    {\textbf{AAMAS 2027}, main track (Proceedings), accepted December 2026 \quad \href{https://arxiv.org/abs/2610.22882}{[arXiv]} \quad \faStar\ \textbf{Co-first author}, listed second}
-    {T.-K. Huynh, \textbf{D. S. D. Minh}, C.-N. Tran, P.-H. Pham, P. Q. Nguyen Lam, Le Hong Trang, The Anh Han}
-    {Five production models give about the same share to a common pool at every level of risk, even when they can name the action that pays more.}
-    {built the game harness and ran the five models, carried out the evolutionary selection analysis, and wrote the paper.}
-    \pub{Payoff Scaling Shapes Cooperation in LLM Agents across Languages}
-    {\textbf{\textit{Interface Focus}} (Royal Society journal), accepted November 2026 \quad \href{https://arxiv.org/abs/2601.19082}{[arXiv]} \quad \faStar\ \textbf{Co-first author}, listed second}
-    {T.-K. Huynh, \textbf{D. S. D. Minh}, et al., The Anh Han}
-    {Across 12,000 agent pairs in five languages, agents in a repeated Prisoner's Dilemma cooperate more as the stakes grow, against game-theoretic predictions.}
-    {designed the payoff-scaling and prompt-language experiments, wrote the paper and led the revision after peer review.}
-\end{itemize}
+\ifagentsfirst\agentsblock\perceptionblock\else\perceptionblock\agentsblock\fi
 
 \subsection*{Other publications}
 \begin{itemize}[label={},labelwidth=0pt,labelsep=0pt, itemsep=1pt]
