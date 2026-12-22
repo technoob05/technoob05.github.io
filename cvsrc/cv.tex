@@ -34,7 +34,7 @@
 \noindent
 \begin{minipage}[c]{0.20\textwidth}
     \centering
-    \includegraphics[width=\linewidth,clip,keepaspectratio]{../../Hồ_Sơ/00_GiayTo_Goc/01_CaNhan/AnhCV_ChanDung.png}
+    \includegraphics[width=\linewidth,clip,keepaspectratio]{../../../Hồ_Sơ/00_GiayTo_Goc/01_CaNhan/AnhCV_ChanDung.png}
 \end{minipage}
 \hfill
 \begin{minipage}[c]{0.78\textwidth}
@@ -55,29 +55,60 @@
     }
     \par\vspace{0.3em}
 \textbf{SUMMARY}\\[2pt]
-Language and foundation models are starting to plan and act for robots, and I want them to be safe when they do. As a final-year undergraduate at VNUHCM University of Science, I have studied both halves of that problem. On the model side, my papers show that a language-model agent's decisions shift with the stakes, the language and the culture of the situation it is in. On the physical side, I build weather-robust perception for drones that must locate themselves without satellite navigation, and work as an R\&D engineer on edge AI for drones. I plan to pursue a PhD on safe foundation models for robotics. \textbf{Five papers accepted at NeurIPS 2026 (two as co-first author) and a co-first-author paper in \textit{Interface Focus}, a Royal Society journal (Q1, Scimago 2025).}
+I want foundation models to be safe when they plan and act for robots. Such a robot fails in two ways: it can misread the world when conditions get worse, or its model can make a decision that ignores what is at stake. My research follows both. I measure how language-model agents decide when others depend on them, correct those decisions without retraining, and build drone perception that keeps working in bad weather and under image damage. \textbf{First author at ICLR 2027; co-first author at AAMAS 2027 (main track), NeurIPS 2026 (two main-track papers) and \textit{Interface Focus} (Royal Society).}
 \end{minipage}
 \vspace{0.5em}
 
-\section*{RESEARCH INTERESTS}
-Safe Foundation Models for Robotics \quad | \quad LLM Agent Behaviour \quad | \quad Robust UAV Perception
+\section*{RESEARCH STORY}
+{\small
+\textbf{1. Agents cooperate, but do they respond to what is at stake?} I began by placing language-model agents in classic games from evolutionary game theory. In a repeated Prisoner's Dilemma, agents became \emph{more} cooperative as the stakes grew, the opposite of what theory predicts, and the language of the prompt changed their strategy about as much as the choice of model (\textit{Interface Focus}). I then asked whether this cooperation is a choice. In a collective-risk dilemma, five production models contributed the same fair share at every level of risk, even when they could name the action that paid more (AAMAS 2027). Cooperation that does not adapt is not yet safe: an agent must respond to incentives, partners and risk.
 
-\section*{WORK \& RESEARCH EXPERIENCE}
+\textbf{2. Correcting a model's decisions without retraining.} If a model's choices reflect one culture's values by default, can we adjust them at the moment of use? DISCA builds a panel of culturally grounded personas from public survey data and uses their disagreement to decide how strongly to correct a frozen model, and to step back when the estimate is unreliable (NeurIPS 2026, co-first author, first listed).
+
+\textbf{3. Perception that survives the conditions a robot meets.} A drone without satellite navigation can locate itself by matching its camera view to a satellite map. SkyPart showed that matching learned semantic parts, such as roads and building blocks, holds up better under weather than matching one global descriptor (NeurIPS 2026). WBPrior, my first-author paper, asked the next question: once a part is found, what should it keep? Summarising a part by its mean fails on damaged images; representing it as a Wasserstein barycenter of Gaussians repairs this and makes seven published retrievers more robust (ICLR 2027).
+
+\textbf{Next.} In my PhD I want to join these lines: robots whose foundation models know when their perception is unreliable and change their decisions with the stakes.
+}
+
+\section*{SELECTED PUBLICATIONS}
+{\small
+\noindent\textit{* equal contribution. The five papers below are the ones I lead or co-lead; full list on \href{https://scholar.google.com/citations?user=CfnK0icAAAAJ}{Google Scholar}.}
+\begin{itemize}[label={},labelwidth=0pt,labelsep=0pt, itemsep=5pt]
+    \item \textbf{Wasserstein-Barycenter Parts for Robust Visual Retrieval (WBPrior)}\\[1pt]
+    \textbf{ICLR 2027}, accepted December 2026 \quad \faStar\ \textbf{First author}\\[1pt]
+    \textit{\textbf{D. S. D. Minh}, C.-N. Tran, T.-K. Huynh, P.-H. Pham, P. Q. Nguyen Lam, Long Tran-Thanh}\\[2pt]
+    Part-based retrieval usually keeps only the mean of each part. We show this breaks down when images are corrupted. Each image patch instead predicts a Gaussian, and each part becomes their 2-Wasserstein barycenter, which has an exact closed form at almost no extra cost. As a plug-in head it makes seven published cross-view retrievers more robust, and it is competitive on drone geo-localisation, sketch retrieval and aerial-ground person re-identification.
+    \item \textbf{Cooperation Without Adaptation: LLM Agents in a Collective-Risk Dilemma}\\[1pt]
+    \textbf{AAMAS 2027, main track (Proceedings)}, accepted December 2026 \quad \href{https://arxiv.org/abs/2610.22882}{\faFilePdf\ Paper} \quad \faStar\ \textbf{Co-first author}\\[1pt]
+    \textit{T.-K. Huynh*, \textbf{D. S. D. Minh}*, C.-N. Tran*, P.-H. Pham, P. Q. Nguyen Lam, Le Hong Trang, The Anh Han}\\[2pt]
+    Six agents fill a shared pool over ten rounds; if the pool falls short, a catastrophe may destroy what they kept. Four of five production models gave the same fair share at every positive risk level, and most kept giving when risk was zero. Several could state which action paid more, yet barely changed what they did, and one agent's shortfall in the last round could sink an otherwise successful group. Cooperative self-play is therefore not evidence of strategic adaptation. Proceedings acceptance rate 15.5\% (504 of 3,245).
+    \item \textbf{Training-Free Cultural Alignment of Large Language Models via Persona Disagreement (DISCA)}\\[1pt]
+    \textbf{NeurIPS 2026, main track} \quad \href{https://arxiv.org/pdf/2605.10843v2}{\faFilePdf\ Paper} \quad \faStar\ \textbf{Co-first author; first listed}\\[1pt]
+    \textit{\textbf{D. S. D. Minh}, T.-K. Huynh, C.-N. Tran, P. Q. Nguyen Lam, P.-H. Pham, T. Nguyen, The Anh Han, Long Tran-Thanh}\\[2pt]
+    Personas built from World Values Survey data disagree about a moral question, and that disagreement sets how strongly to adjust the frozen model's decision logits. No country labels and no weight updates are needed. Across \textbf{20 countries} DISCA cuts cultural misalignment by \textbf{10 to 24\%} on six backbones, and a calibrated 14B model beats an unadjusted 70B model.
+    \item \textbf{Weather-Robust Cross-View Geo-Localization via Prototype-Based Semantic Part Discovery (SkyPart)}\\[1pt]
+    \textbf{NeurIPS 2026, main track} \quad \href{https://arxiv.org/pdf/2605.11654v2}{\faFilePdf\ Paper} \quad \faStar\ \textbf{Co-first author}\\[1pt]
+    \textit{C.-N. Tran, \textbf{D. S. D. Minh}, T.-K. Huynh, P.-H. Pham, P. Q. Nguyen Lam, Long Tran-Thanh}\\[2pt]
+    Drone and satellite views share stable layout, such as roads, even when appearance changes. SkyPart groups vision-transformer patches into learned semantic parts and compares how they relate in space. With \textbf{26.95M parameters} it leads single-pass results on SUES-200, University-1652 and DenseUAV, and its margin grows under ten simulated weather conditions.
+    \item \textbf{Payoff Scaling Shapes Cooperation in LLM Agents across Languages}\\[1pt]
+    \textbf{\textit{Interface Focus} (Royal Society journal, Q1 Scimago 2025)}, accepted November 2026 \quad \href{https://arxiv.org/abs/2601.19082}{\faFilePdf\ Paper} \quad \faStar\ \textbf{Co-first author}\\[2pt]
+    We trained classifiers that recognise classic strategies such as Tit-for-Tat and compared agents with evolutionary game theory. Across \textbf{five languages} and \textbf{12,000} agent pairs, agents cooperate more as stakes grow, against the theory, and prompt language shifts strategy about as much as the model does.
+\end{itemize}
+\noindent\textit{Other work.} Coauthor on three more NeurIPS 2026 papers (MIST and continual few-shot compositional generalization, main track; Mouse vs.\ AI Benchmark, Evaluations and Datasets track), so five NeurIPS 2026 papers in total. Co-first author of an MSR 2026 paper on predicting review effort for AI-generated pull requests (first listed, corresponding author) and of MEMRES at the FSE 2026 AIWare Companion; co-lead author of RoadFury, ICST 2026 Tool Competition.
+}
+
+\section*{EXPERIENCE}
 \entry{Research Team Member, Team TheFangs}{2025 to Present}{HCMUS $\cdot$ University of Warwick $\cdot$ Teesside University}{
-    \item Collaborate with \textbf{Prof.\ The Anh Han} (Teesside University) on training-free cultural alignment and the behaviour of language-model agents across social settings. This work led to DISCA, where I am a co-first author.
-    \item Work with \textbf{Prof.\ Long Tran-Thanh} (University of Warwick) on robust visual retrieval for drones, including SkyPart, where I am a co-first author. Contribute to accepted work on streaming decision trees and continual few-shot learning.
+    \item With \textbf{Prof.\ Long Tran-Thanh} (University of Warwick): robust visual retrieval for drones (SkyPart, WBPrior). With \textbf{Prof.\ The Anh Han} (Teesside University) and \textbf{Assoc.\ Prof.\ Le Hong Trang} (HCMUT): game-theoretic tests of language-model agents and cultural alignment (Payoff Scaling, Cooperation Without Adaptation, DISCA).
 }
 \entry{Research and Development Engineer}{Feb 2026 to Present}{Compact AI $\cdot$ Ho Chi Minh City $\cdot$ joint project with Realtime Robotics}{
-    \item Research \textbf{edge AI for drones}: weather-robust visual perception and efficient models that can operate on airborne hardware.
-    \item Explore \textbf{knowledge distillation for real-time on-device inference}, where memory and processing time are limited.
+    \item Edge AI for drones: weather-robust visual perception, and knowledge distillation for real-time inference on airborne hardware.
 }
 \entry{Research Assistant}{2026 to Present}{Software Engineering Lab, VNUHCM University of Science}{
-    \item Under Assoc.\ Prof.\ Nguyen Van Vu, study \textbf{small language models} for bug detection, automated repair, and code testing.
-    \item Investigate \textbf{vision-language models} for aerial visual question answering under tight memory and compute budgets.
+    \item With Assoc.\ Prof.\ Nguyen Van Vu: small language models for bug detection, repair and testing; vision-language models for aerial question answering on small budgets.
 }
 \entry{Founder \& Content Creator}{Oct 2024 to Present}{Learning AI with Losers $\cdot$ Academic AI Platform}{
-    \item Build a free Vietnamese-language resource that makes machine learning research easier to enter for students without access to a lab or English-language mentorship.
-    \item Publish \textbf{22 explainer videos} and \textbf{6 podcast episodes} on research methods and AI systems, reaching about \textbf{4,000 followers} across Facebook, Threads, TikTok and YouTube.
+    \item A free Vietnamese-language entry point to machine learning research: \textbf{22 explainer videos}, \textbf{6 podcast episodes}, about \textbf{4,000 followers}.
 }
 
 \section*{EDUCATION}
@@ -85,39 +116,14 @@ Safe Foundation Models for Robotics \quad | \quad LLM Agent Behaviour \quad | \q
     \item Cumulative GPA \textbf{8.86/10} (\textbf{3.76/4.0}) over 136 credits; \textbf{9.47/10} (\textbf{3.94/4.0}) in academic year 2025-2026 (official transcript, 8 Oct 2026).
 }
 
-\section*{PUBLICATIONS}
-{\small
-\begin{itemize}[label={},labelwidth=0pt,labelsep=0pt, itemsep=5pt]
-    \item \textbf{Training-Free Cultural Alignment of Large Language Models via Persona Disagreement (DISCA)} \quad \faStar\ \textbf{Co-first author; first listed}\\[1pt]
-    \textbf{NeurIPS 2026 main track, poster} \quad \href{https://arxiv.org/pdf/2605.10843v2}{\faFilePdf\ Paper}\\[1pt]
-    \textit{D. S. D. Minh, T.-K. Huynh, C.-N. Tran, P. Q. Nguyen Lam, P.-H. Pham, T. Nguyen, The Anh Han, Long Tran-Thanh}\\[2pt]
-    \textit{A language model can answer a moral question as if one culture's preferences were universal. \textbf{DISCA} uses public World Values Survey data to create a panel of culturally grounded personas for each country. Their disagreement tells the method how strongly to adjust the frozen model's decision logits; when the estimate is unreliable, the correction shrinks toward zero. It needs neither country-specific preference labels nor weight updates. Across \textbf{20 countries}, DISCA cuts cultural misalignment by \textbf{10 to 24\%} on six backbones with at least 3.8B parameters. A calibrated 14B model also outperforms an unadjusted 70B model on absolute alignment, showing that local calibration can matter as much as scale.}
-    \Needspace{18\baselineskip}
-    \item \textbf{Weather-Robust Cross-View Geo-Localization via Prototype-Based Semantic Part Discovery (SkyPart)} \quad \faStar\ \textbf{Co-first author; second listed}\\[1pt]
-    \textbf{NeurIPS 2026 main track, poster} \quad \href{https://arxiv.org/pdf/2605.11654v2}{\faFilePdf\ Paper}\\[1pt]
-    \textit{C.-N. Tran, D. S. D. Minh, T.-K. Huynh, P.-H. Pham, P. Q. Nguyen Lam, Long Tran-Thanh}\\[2pt]
-    \textit{When satellite navigation fails, a drone can locate itself by matching its camera view to a satellite map. Weather, viewpoint and altitude changes make appearance unreliable: the same place may look different from above, from street level, or through rain. \textbf{SkyPart} groups vision-transformer patches into learned semantic parts instead of compressing a whole image into one descriptor. A shared prototype vocabulary lets drone and satellite views retain roads and other stable layout cues; graph attention compares how those parts relate in space. Altitude informs training but is not needed at inference. At \textbf{26.95M parameters}, SkyPart leads single-pass comparisons on SUES-200, University-1652 and DenseUAV without reranking or test-time augmentation. Its margin over the strongest baseline grows under ten simulated weather conditions, supporting visual positioning under the shifts a drone faces outside a benchmark.}
-    \item \textbf{Payoff Scaling Shapes Cooperation in LLM Agents across Languages} \quad \faStar\ \textbf{Co-first author}\\[1pt]
-    \textbf{Interface Focus (Royal Society journal), accepted November 2026} \quad \href{https://arxiv.org/abs/2601.19082}{\faFilePdf\ Paper}\\[2pt]
-    \textit{When two language-model agents play a repeated Prisoner's Dilemma, do they cooperate, and what changes their mind? We trained classifiers that recognise classic strategies such as Tit-for-Tat and compared the agents with what evolutionary game theory predicts. As stakes grow, the theory predicts more defection, yet the agents become \textbf{more cooperative}. The language of the prompt shifts their strategy about as much as the choice of model, across \textbf{five languages} and \textbf{12,000} agent pairs, and the pattern also holds for small open-weight models. Stakes and wording are therefore safety-relevant levers for any agent that acts for people.}
-    \item \textit{Also coauthor on three accepted NeurIPS 2026 posters: MIST and continual few-shot compositional generalization, both main track; Mouse vs.\ AI Benchmark, Evaluations and Datasets track. Five accepted NeurIPS posters in total; NeurIPS is ranked first in Artificial Intelligence by Google Scholar Metrics. Also co-lead author of RoadFury, ICST 2026 Tool Competition (CORE A).}
-    \item \textbf{MEMRES: A Memory-Augmented Resolver with Confidence Cascade for Agentic Python Dependency Resolution}\\[1pt]
-    \textbf{FSE 2026 AIWare Companion}, co-located with \textbf{CORE A\textsuperscript{*}} FSE, ACM \quad \textit{accepted} \quad \faStar\ \textbf{Co-first author} \quad \href{https://arxiv.org/pdf/2604.16941}{\faFilePdf\ Paper}\\[2pt]
-    \textit{AI-generated Python code often fails because an import points to the wrong package or version. \textbf{MEMRES} reuses fixes that worked before and checks simple rules first, asking a small model only as the last step of a six-level confidence cascade. It resolves \textbf{86.6\%} of snippets versus \textbf{54.7\%} for the earlier method while cutting model calls by over \textbf{60\%}.}
-    \item \textbf{Early-Stage Prediction of Review Effort in AI-Generated Pull Requests}\\[1pt]
-    \textbf{MSR 2026} \quad \textbf{CORE A}, ACM \quad \textit{accepted} \quad \faStar\ \textbf{Co-first author; first listed; corresponding author} \quad \href{https://arxiv.org/pdf/2601.00753v2}{\faFilePdf\ Paper}\\[2pt]
-    \textit{AI coding agents write code quickly, but maintainers inherit the review burden. Across \textbf{33,707 agent-authored pull requests}, our model uses only what is known when a pull request opens and reaches \textbf{AUC 0.958}, finding \textbf{69\%} of high-effort cases within a 20\% review budget.}
-\end{itemize}
-}
-
 \section*{AWARDS}
 {\small
 \begin{itemize}[label={},labelwidth=0pt,labelsep=0pt, itemsep=3pt]
-    \item \textbf{\faTrophy\ 1st Place, both tracks, NeurIPS 2025 Mouse vs.\ AI Robust Foraging Competition.} A lightweight vision model reached \textbf{95.4\%} visual robustness and ranked first on predicting mouse visual-cortex activity.
+    \item \textbf{\faTrophy\ 1st Place, both tracks, NeurIPS 2025 Mouse vs.\ AI Robust Foraging Competition.}
     \item \textbf{\faTrophy\ 1st Place, SemEval-2026 Task 11 (Syllogistic Reasoning), ACL workshop.} Perfect combined score of \textbf{100.0}.
     \item \textbf{\faTrophy\ 1st Place, FSE-AIWare 2026 competition.} The challenge behind MEMRES.
     \item \textbf{\faTrophy\ Best Presentation, SoICT Summer School on Edge AI, HUST, 2026.} On-device visual assistant for people with visual impairments.
-    \item \textbf{\faAward\ Strategic Technologies Scholarship, Australia-Vietnam Strategic Technologies Centre, 2026.} ``For exceptional achievement and potential contributions toward shaping the future of emerging technologies''; signed by the Australian Ambassador for Cyber Affairs and Critical Technology.
+    \item \textbf{\faAward\ Strategic Technologies Scholarship, Australia-Vietnam Strategic Technologies Centre, 2026.} Signed by the Australian Ambassador for Cyber Affairs and Critical Technology.
     \item \textbf{\faAward\ Chan Hung Vietnam Industrial Technology Scholarship (9th edition), 2026.} Awarded by the Vietnam Taiwanese Entrepreneurs Scholarship Foundation.
     \item \textbf{\faAward\ Khoi Nguon Sang Tao (Spark of Creativity) Award 2026, Tuoi Tre newspaper.} For outstanding achievement in scientific research and technical creativity.
     \item \textbf{\faAward\ Aspire Leaders Program 2026 (Cohort 4).} Selected for the global leadership programme founded at Harvard University in 2017.
@@ -135,7 +141,7 @@ Safe Foundation Models for Robotics \quad | \quad LLM Agent Behaviour \quad | \q
 {\small
 \begin{itemize}[label={},labelwidth=0pt,labelsep=0pt]
     \item \textbf{Prof.\ Long Tran-Thanh}, University of Warwick. Supervisor on four of the five accepted NeurIPS 2026 papers. \href{https://scholar.google.com.vn/citations?user=YBQai3gAAAAJ}{\faGlobe\ Scholar}
-    \item \textbf{Prof.\ The Anh Han}, Teesside University. Supervisor on the cultural alignment work. \href{https://scholar.google.com/citations?user=R6zfbxgAAAAJ}{\faGlobe\ Scholar}
+    \item \textbf{Prof.\ The Anh Han}, Teesside University. Supervisor on the agent-behaviour and cultural alignment papers. \href{https://scholar.google.com/citations?user=R6zfbxgAAAAJ}{\faGlobe\ Scholar}
     \item \textbf{Assoc.\ Prof.\ Nguyen Van Vu}, VNUHCM University of Science. \href{https://scholar.google.com/citations?user=NNZVGIcAAAAJ}{\faGlobe\ Scholar}
 \end{itemize}
 }
