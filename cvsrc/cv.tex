@@ -72,31 +72,33 @@ I want foundation models to be safe when they plan and act for robots. Such a ro
 
 \section*{SELECTED PUBLICATIONS}
 {\small
-\noindent\textit{* equal contribution. The five papers below are the ones I lead or co-lead; full list on \href{https://scholar.google.com/citations?user=CfnK0icAAAAJ}{Google Scholar}.}
-\begin{itemize}[label={},labelwidth=0pt,labelsep=0pt, itemsep=5pt]
-    \item \textbf{Wasserstein-Barycenter Parts for Robust Visual Retrieval (WBPrior)}\\[1pt]
-    \textbf{ICLR 2027}, accepted December 2026 \quad \faStar\ \textbf{First author}\\[1pt]
-    \textit{\textbf{D. S. D. Minh}, C.-N. Tran, T.-K. Huynh, P.-H. Pham, P. Q. Nguyen Lam, Long Tran-Thanh}\\[2pt]
-    Part-based retrieval usually keeps only the mean of each part. We show this breaks down when images are corrupted. Each image patch instead predicts a Gaussian, and each part becomes their 2-Wasserstein barycenter, which has an exact closed form at almost no extra cost. As a plug-in head it makes seven published cross-view retrievers more robust, and it is competitive on drone geo-localisation, sketch retrieval and aerial-ground person re-identification.
+\noindent\textit{* equal contribution. The five papers I lead or co-lead, in the order of the story above; full list on \href{https://scholar.google.com/citations?user=CfnK0icAAAAJ}{Google Scholar}.}
+\begin{itemize}[label={},labelwidth=0pt,labelsep=0pt, itemsep=4pt]
+    \item \textbf{Payoff Scaling Shapes Cooperation in LLM Agents across Languages}\\[1pt]
+    \textbf{\textit{Interface Focus} (Royal Society journal, Q1 Scimago 2025)}, accepted Nov 2026 \quad \href{https://arxiv.org/abs/2601.19082}{\faFilePdf\ Paper} \quad \faStar\ \textbf{Co-first author}\\[1pt]
+    \textit{The Anh Han*, T.-K. Huynh*, \textbf{D. S. D. Minh}*, et al.}\\[1pt]
+    Across five languages and 12,000 agent pairs in a repeated Prisoner's Dilemma, agents cooperate more as stakes grow, against game-theoretic predictions.
     \item \textbf{Cooperation Without Adaptation: LLM Agents in a Collective-Risk Dilemma}\\[1pt]
-    \textbf{AAMAS 2027, main track (Proceedings)}, accepted December 2026 \quad \href{https://arxiv.org/abs/2610.22882}{\faFilePdf\ Paper} \quad \faStar\ \textbf{Co-first author}\\[1pt]
-    \textit{T.-K. Huynh*, \textbf{D. S. D. Minh}*, C.-N. Tran*, P.-H. Pham, P. Q. Nguyen Lam, Le Hong Trang, The Anh Han}\\[2pt]
-    Six agents fill a shared pool over ten rounds; if the pool falls short, a catastrophe may destroy what they kept. Four of five production models gave the same fair share at every positive risk level, and most kept giving when risk was zero. Several could state which action paid more, yet barely changed what they did, and one agent's shortfall in the last round could sink an otherwise successful group. Cooperative self-play is therefore not evidence of strategic adaptation. Proceedings acceptance rate 15.5\% (504 of 3,245).
+    \textbf{AAMAS 2027, main track (Proceedings)}, accepted Dec 2026 \quad \href{https://arxiv.org/abs/2610.22882}{\faFilePdf\ Paper} \quad \faStar\ \textbf{Co-first author}\\[1pt]
+    \textit{T.-K. Huynh*, \textbf{D. S. D. Minh}*, C.-N. Tran*, P.-H. Pham, P. Q. Nguyen Lam, Le Hong Trang, The Anh Han}\\[1pt]
+    Five production models give the same fair share at every level of risk, even when they can name the action that pays more: cooperation without adaptation.
     \item \textbf{Training-Free Cultural Alignment of Large Language Models via Persona Disagreement (DISCA)}\\[1pt]
     \textbf{NeurIPS 2026, main track} \quad \href{https://arxiv.org/pdf/2605.10843v2}{\faFilePdf\ Paper} \quad \faStar\ \textbf{Co-first author; first listed}\\[1pt]
-    \textit{\textbf{D. S. D. Minh}, T.-K. Huynh, C.-N. Tran, P. Q. Nguyen Lam, P.-H. Pham, T. Nguyen, The Anh Han, Long Tran-Thanh}\\[2pt]
-    Personas built from World Values Survey data disagree about a moral question, and that disagreement sets how strongly to adjust the frozen model's decision logits. No country labels and no weight updates are needed. Across \textbf{20 countries} DISCA cuts cultural misalignment by \textbf{10 to 24\%} on six backbones, and a calibrated 14B model beats an unadjusted 70B model.
+    \textit{\textbf{D. S. D. Minh}*, T.-K. Huynh*, T. Nguyen*, C.-N. Tran, P.-H. Pham, P. Q. Nguyen Lam, The Anh Han, Long Tran-Thanh}\\[1pt]
+    Persona disagreement sets how strongly to correct a frozen model, with no retraining; misalignment falls by 10 to 24\% across 20 countries.
     \item \textbf{Weather-Robust Cross-View Geo-Localization via Prototype-Based Semantic Part Discovery (SkyPart)}\\[1pt]
     \textbf{NeurIPS 2026, main track} \quad \href{https://arxiv.org/pdf/2605.11654v2}{\faFilePdf\ Paper} \quad \faStar\ \textbf{Co-first author}\\[1pt]
-    \textit{C.-N. Tran, \textbf{D. S. D. Minh}, T.-K. Huynh, P.-H. Pham, P. Q. Nguyen Lam, Long Tran-Thanh}\\[2pt]
-    Drone and satellite views share stable layout, such as roads, even when appearance changes. SkyPart groups vision-transformer patches into learned semantic parts and compares how they relate in space. With \textbf{26.95M parameters} it leads single-pass results on SUES-200, University-1652 and DenseUAV, and its margin grows under ten simulated weather conditions.
-    \item \textbf{Payoff Scaling Shapes Cooperation in LLM Agents across Languages}\\[1pt]
-    \textbf{\textit{Interface Focus} (Royal Society journal, Q1 Scimago 2025)}, accepted November 2026 \quad \href{https://arxiv.org/abs/2601.19082}{\faFilePdf\ Paper} \quad \faStar\ \textbf{Co-first author}\\[2pt]
-    We trained classifiers that recognise classic strategies such as Tit-for-Tat and compared agents with evolutionary game theory. Across \textbf{five languages} and \textbf{12,000} agent pairs, agents cooperate more as stakes grow, against the theory, and prompt language shifts strategy about as much as the model does.
+    \textit{C.-N. Tran*, \textbf{D. S. D. Minh}*, T.-K. Huynh*, P. Q. Nguyen Lam, P.-H. Pham, Long Tran-Thanh}\\[1pt]
+    Matching learned semantic parts lets a 27M-parameter model locate drones on satellite maps, with a margin that grows under ten weather conditions.
+    \item \textbf{Wasserstein-Barycenter Parts for Robust Visual Retrieval (WBPrior)}\\[1pt]
+    \textbf{ICLR 2027}, accepted Dec 2026 \quad \faStar\ \textbf{First author}\\[1pt]
+    \textit{\textbf{D. S. D. Minh}, C.-N. Tran, T.-K. Huynh, P.-H. Pham, P. Q. Nguyen Lam, Long Tran-Thanh}\\[1pt]
+    Representing each part as a Wasserstein barycenter of Gaussians, not a mean, repairs part-based retrieval on damaged images and makes seven published retrievers more robust.
 \end{itemize}
-\noindent\textit{Other work.} Coauthor on three more NeurIPS 2026 papers (MIST and continual few-shot compositional generalization, main track; Mouse vs.\ AI Benchmark, Evaluations and Datasets track), so five NeurIPS 2026 papers in total. Co-first author of an MSR 2026 paper on predicting review effort for AI-generated pull requests (first listed, corresponding author) and of MEMRES at the FSE 2026 AIWare Companion; co-lead author of RoadFury, ICST 2026 Tool Competition.
+\noindent\textit{Other work.} Coauthor on three more NeurIPS 2026 papers (MIST and continual few-shot compositional generalization, main track; Mouse vs.\ AI Benchmark, Evaluations and Datasets track). Co-first author at MSR 2026 (review effort of AI-generated pull requests; first listed, corresponding) and the FSE 2026 AIWare Companion (MEMRES); co-lead author of RoadFury, ICST 2026 Tool Competition.
 }
 
+\Needspace{8\baselineskip}
 \section*{EXPERIENCE}
 \entry{Research Team Member, Team TheFangs}{2025 to Present}{HCMUS $\cdot$ University of Warwick $\cdot$ Teesside University}{
     \item With \textbf{Prof.\ Long Tran-Thanh} (University of Warwick): robust visual retrieval for drones (SkyPart, WBPrior). With \textbf{Prof.\ The Anh Han} (Teesside University) and \textbf{Assoc.\ Prof.\ Le Hong Trang} (HCMUT): game-theoretic tests of language-model agents and cultural alignment (Payoff Scaling, Cooperation Without Adaptation, DISCA).
