@@ -9,113 +9,370 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dao Sy Duy Minh">
 <meta property="og:description" content="Final-year AI undergraduate at VNUHCM University of Science. Safe foundation models for robotics, drone geo-localization, LLM agent behaviour.">
-<meta property="og:image" content="https://technoob05.github.io/images/profile.png">
+<meta property="og:image" content="https://technoob05.github.io/images/share.jpg">
 <meta property="og:url" content="https://technoob05.github.io/">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a56a0'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='white'%3EDM%3C/text%3E%3C/svg%3E">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314202e'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='30' text-anchor='middle' fill='white'%3EDM%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#bcd7ea">
+<link rel="preload" href="fonts/display-800.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root {
-  --bg: #ffffff;
-  --text: #1f2328;
-  --muted: #5c6670;
-  --link: #1a56a0;
-  --link-hover: #0d3a73;
-  --rule: #e2e6ea;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #14171a;
-    --text: #e4e7ea;
-    --muted: #9aa4ae;
-    --link: #7db3f0;
-    --link-hover: #b3d3f7;
-    --rule: #2b3238;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #14171a;
-  --text: #e4e7ea;
-  --muted: #9aa4ae;
-  --link: #7db3f0;
-  --link-hover: #b3d3f7;
-  --rule: #2b3238;
-}
+@font-face { font-family: Display; src: url(fonts/display-500.woff2); font-weight: 500; font-display: swap; }
+@font-face { font-family: Display; src: url(fonts/display-800.woff2); font-weight: 800; font-display: swap; }
+@font-face { font-family: Text; src: url(fonts/text-400.woff2); font-weight: 400; font-display: swap; }
+@font-face { font-family: Text; src: url(fonts/text-700.woff2); font-weight: 700; font-display: swap; }
+@font-face { font-family: Comic; src: url(fonts/comic.woff2); font-display: swap; }
+@font-face { font-family: Arcade; src: url(fonts/arcade.woff2); font-display: swap; }
+@font-face { font-family: Airmail; src: url(fonts/airmail.woff2); font-display: swap; }
+@font-face { font-family: Hud; src: url(fonts/hud.woff2); font-display: swap; }
+@font-face { font-family: Case; src: url(fonts/case.woff2); font-display: swap; }
+@font-face { font-family: Ward; src: url(fonts/ward.woff2); font-display: swap; }
+@font-face { font-family: Brick; src: url(fonts/brick.woff2); font-display: swap; }
+@font-face { font-family: Forest; src: url(fonts/forest.woff2); font-display: swap; }
+@font-face { font-family: Cards; src: url(fonts/cards.woff2); font-display: swap; }
+:root { color-scheme: light; --ink: #14202e; --soft: #4b5a6a; --line: #d5dde5; }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
-  overflow-wrap: break-word;
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 17px/1.55 Text, system-ui, sans-serif; overflow-wrap: break-word; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.wrap { width: min(1280px, 100% - 48px); margin-inline: auto; }
+.skip { position: absolute; left: 12px; top: -60px; background: #fff; padding: 10px 14px; z-index: 9; }
+.skip:focus { top: 12px; }
+h2 { font: 800 clamp(1.7rem, 3vw, 2.4rem)/1.1 Display, sans-serif; letter-spacing: -.02em; }
+.go { display: flex; flex-wrap: wrap; gap: 6px 22px; font-weight: 700; }
+.go a { padding: 8px 0; }
+
+/* each paper's world: ground, ink, title face */
+.comic { --g: #ffd21f; --i: #16130a; --f: Comic; }
+.arcade { --g: #0b0b26; --i: #f1f1ff; --f: Arcade; --k: #ffd84a; }
+.airmail { --g: #f4e9d2; --i: #1d2a4d; --f: Airmail; --k: #b52a22; }
+.hud { --g: #04170f; --i: #e4fff0; --f: Hud; --k: #4be892; }
+.case { --g: #b98048; --i: #2a1a0e; --f: Case; }
+.ward { --g: #d9f0ec; --i: #0f2f3a; --f: Ward; }
+.brick { --g: #bfdcf3; --i: #13294b; --f: Brick; }
+.forest { --g: #14293a; --i: #fbf1d8; --f: Forest; }
+.cards { --g: #0f5a3a; --i: #fff6df; --f: Cards; --k: #ffd777; }
+
+.hero { background: #bcd7ea; color: var(--ink); transition: background-color .45s, color .45s; overflow: hidden; min-height: min(100svh, 940px); display: flex; flex-direction: column; }
+.hero[data-w=comic] { background: #cf2018; color: #fff; }
+.hero[data-w=arcade] { background: #0b0b26; color: #ffd84a; }
+.hero[data-w=airmail] { background: #f4e9d2; color: #1d2a4d; }
+.hero[data-w=hud] { background: #04170f; color: #4be892; }
+.hero[data-w=case] { background: #b98048; color: #1c1008; }
+.hero[data-w=ward] { background: #d9f0ec; color: #0b5a5a; }
+.hero[data-w=brick] { background: #ffc91f; color: #13294b; }
+.hero[data-w=forest] { background: #14293a; color: #fbf1d8; }
+.hero[data-w=cards] { background: #0f5a3a; color: #ffd777; }
+.hero nav { display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 18px 0; font-weight: 700; }
+.hero nav a { padding: 10px 0; text-decoration: none; }
+.hero nav a:hover { text-decoration: underline; }
+.stage { flex: 1; display: grid; grid-template-columns: 1fr minmax(280px, 36%); gap: 24px; }
+.intro { align-self: center; padding: 16px 0 44px; }
+h1 { font: 800 clamp(3.9rem, 9.8vw, 9.4rem)/1.02 Display, sans-serif; letter-spacing: -.035em; }
+.aim { font: 500 clamp(1.3rem, 2.2vw, 1.9rem)/1.25 Display, sans-serif; letter-spacing: -.01em; margin: 26px 0 14px; max-width: 27em; }
+.sub { max-width: 36em; margin-bottom: 14px; }
+.me { align-self: end; justify-self: end; width: auto; height: clamp(360px, 68svh, 638px); margin-bottom: -2px; object-fit: contain; object-position: 100% 100%; }
+.strip { position: relative; display: grid; grid-template-columns: repeat(9, 1fr); background: #fff; gap: 4px; padding: 4px 0; }
+.strip a { position: relative; transition: transform .3s cubic-bezier(.2, .9, .3, 1.3); }
+.strip img { width: 100%; }
+.strip a:hover, .strip a:focus-visible { transform: scale(1.55) translateY(-14%); z-index: 2; box-shadow: 0 0 0 3px #fff; }
+.strip a:first-child { transform-origin: 0 50%; } .strip a:last-child { transform-origin: 100% 50%; }
+
+.about { display: grid; grid-template-columns: 7fr 5fr; gap: 24px 72px; padding: 88px 0 24px; }
+.lead { font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.5; }
+.more p + p { margin-top: 14px; }
+.ask { padding: 88px 0 36px; font-size: clamp(2rem, 4.6vw, 3.8rem); letter-spacing: -.035em; max-width: 1280px; text-wrap: balance; }
+
+.band { background: var(--g); color: var(--i); padding: 76px 0; scroll-margin-top: 0; }
+.band .wrap { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; align-items: center; }
+.band.flip .wrap { grid-template-columns: 5fr 7fr; }
+.band.flip .film { order: 2; }
+.band h3 { font: 400 clamp(1.9rem, 3.1vw, 2.9rem)/1.06 var(--f), sans-serif; margin: 10px 0 16px; }
+.venue { font-weight: 700; } .venue em { font-style: normal; }
+.band .role, .band .authors { font-size: .95rem; margin-top: 12px; }
+.band .go { margin-top: 14px; }
+.screen { display: block; position: relative; }
+.screen video { width: 100%; aspect-ratio: 16/9; }
+.screen { text-decoration: none; }
+.play { display: flex; align-items: center; gap: 12px; background: var(--i); color: var(--g); padding: 15px 18px; font-weight: 700; line-height: 1; }
+.play b { margin-left: auto; font-weight: 400; font-variant-numeric: tabular-nums; }
+.play i { border: 7px solid transparent; border-left: 11px solid; border-right: 0; }
+.play i { transition: transform .2s; } .screen:hover .play i { transform: translateX(5px) scale(1.25); } .screen:hover .play { text-decoration: underline; }
+
+.comic { background-image: repeating-conic-gradient(from 0deg at 30% 55%, #ffdd4f 0 7deg, transparent 7deg 14deg); }
+.comic .film { border: 5px solid #16130a; box-shadow: 10px 10px 0 #16130a; transform: rotate(-1.2deg); }
+.comic .words { background: #fff; border: 4px solid #16130a; padding: 26px 28px; }
+.comic h3 { letter-spacing: .02em; }
+.arcade .film { box-shadow: 0 -6px 0 #7f7ff0, 0 6px 0 #7f7ff0, -6px 0 0 #7f7ff0, 6px 0 0 #7f7ff0; }
+.band.arcade h3 { color: var(--k); font-size: clamp(2.2rem, 3.7vw, 3.4rem); line-height: .95; text-transform: uppercase; }
+.airmail { border-block: 14px solid; border-image: repeating-linear-gradient(115deg, #c8322b 0 22px, #f4e9d2 22px 44px, #2f56a3 44px 66px, #f4e9d2 66px 88px) 14; }
+.airmail .film { background: #fff; padding: 12px; box-shadow: 0 2px 10px #1d2a4d33; }
+.airmail .venue { color: var(--k); }
+.hud .film { padding: 16px; background: linear-gradient(var(--k) 0 0) 0 0/38px 3px, linear-gradient(var(--k) 0 0) 0 0/3px 38px, linear-gradient(var(--k) 0 0) 100% 0/38px 3px, linear-gradient(var(--k) 0 0) 100% 0/3px 38px, linear-gradient(var(--k) 0 0) 0 100%/38px 3px, linear-gradient(var(--k) 0 0) 0 100%/3px 38px, linear-gradient(var(--k) 0 0) 100% 100%/38px 3px, linear-gradient(var(--k) 0 0) 100% 100%/3px 38px; background-repeat: no-repeat; }
+.hud .play, .arcade .play { background: var(--k); }
+.band.hud h3 { color: var(--k); font-size: clamp(2.2rem, 3.6vw, 3.4rem); line-height: 1; }
+.case .film { position: relative; background: #fffaf0; padding: 14px; transform: rotate(1.3deg); box-shadow: 0 10px 24px #3a200a66; }
+.case .words { position: relative; background: #fdf3da; padding: 34px 30px 24px; box-shadow: 0 8px 20px #3a200a55; transform: rotate(-.6deg); }
+.case .film::before, .case .words::before { content: ""; position: absolute; z-index: 1; left: 50%; top: -9px; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff8d85, #c91f1f 55%, #8d0f0f); box-shadow: 2px 5px 5px #3a200a66; }
+.band.case h3 { letter-spacing: -.05em; font-size: clamp(1.6rem, 2.5vw, 2.3rem); }
+.nb { white-space: nowrap; }
+.after { padding-top: 28px; }
+.note { color: var(--soft); }
+
+.tiles { display: grid; grid-template-columns: 1fr 1fr; }
+.tile { background: var(--g); color: var(--i); padding: 40px max(24px, calc((100vw - 1280px) / 2)) 44px 40px; }
+.tile:nth-child(odd) { padding: 40px 40px 44px max(24px, calc((100vw - 1280px) / 2)); }
+.tile .venue { margin-top: 22px; font-size: .95rem; }
+.tile h3 { font: 400 clamp(1.35rem, 2vw, 1.75rem)/1.2 var(--f), serif; margin: 6px 0 10px; text-wrap: balance; }
+.tile .authors { font-size: .95rem; } .tile .go { margin-top: 10px; }
+.tile.cards h3 { color: var(--k); }
+
+main > .wrap { padding-top: 88px; }
+main > .wrap > h2 { margin-bottom: 26px; }
+.posters { display: grid; grid-template-columns: 1600fr 1171fr; gap: 24px; align-items: start; }
+.posters a { font-weight: 700; } .posters span { display: block; padding: 12px 0; }
+.posters img { width: 100%; outline: 1px solid var(--line); transition: transform .25s; } .posters a:hover img { transform: translateY(-4px); }
+.rows { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 56px; }
+.rows h3 { font: 700 1.08rem/1.35 Text, sans-serif; margin-bottom: 4px; } .rows p { font-size: .95rem; }
+.dated li { display: grid; grid-template-columns: 92px 1fr; gap: 16px; padding: 7px 0; max-width: 860px; }
+.dated .date, .dated .yr, .when { color: var(--soft); }
+.dated.two { columns: 2; column-gap: 56px; } .dated.two li { grid-template-columns: 52px 1fr; break-inside: avoid; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.pair h2 { margin-bottom: 18px; } .exp li + li { margin-top: 14px; } .when { display: block; font-size: .95rem; }
+footer { background: #bcd7ea; margin-top: 104px; padding: 64px 0 40px; }
+.bye { font: 800 clamp(1.7rem, 4vw, 3.2rem)/1.1 Display, sans-serif; letter-spacing: -.03em; margin-bottom: 26px; }
+dialog { border: 0; padding: 0; background: #000; width: min(1280px, 94vw, 150vh); max-width: none; } dialog::backdrop { background: #0a1018e6; }
+dialog video { width: 100%; aspect-ratio: 16/9; }
+dialog button { position: absolute; right: 10px; top: 10px; font: 700 1rem Text, sans-serif; border: 0; background: #fff; color: #14202e; padding: 12px 16px; cursor: pointer; }
+
+@media (max-width: 1000px) {
+  .band .wrap, .band.flip .wrap, .about { grid-template-columns: 1fr; gap: 36px; }
+  .band.flip .film { order: 0; }
+  .band { padding: 52px 0; }
 }
-a { color: var(--link); text-decoration: none; }
-a:hover, a:focus-visible { color: var(--link-hover); text-decoration: underline; }
-main { max-width: 820px; margin: 0 auto; padding: 40px 16px 24px; }
-h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 4px; font-weight: 700; }
-h2 { font-size: 1.3rem; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
-p { margin: 0 0 12px; }
-.top { display: grid; grid-template-columns: 1fr 220px; gap: 28px; align-items: start; }
-.top img { width: 100%; height: auto; border-radius: 8px; display: block; }
-.sub { color: var(--muted); margin: 0 0 16px; }
-.links { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 16px 0 0; padding: 0; list-style: none; }
-.links li:not(:last-child)::after { content: "/"; color: var(--muted); margin-left: 6px; }
-.interests { color: var(--muted); font-size: 0.95rem; }
-ul.plain { list-style: none; margin: 0; padding: 0; }
-.news li { display: grid; grid-template-columns: 88px 1fr; gap: 12px; padding: 5px 0; }
-.news .date, .awards .yr, .exp .when { color: var(--muted); font-size: 0.92rem; }
-.pub { padding: 14px 0; border-top: 1px solid var(--rule); }
-.pub .title { font-weight: 600; }
-.pub .authors, .pub .venue, .pub .blurb, .pub .plinks { font-size: 0.95rem; }
-.pub .venue { color: var(--muted); }
-.pub .venue em { color: var(--text); font-style: normal; font-weight: 600; }
-.pub .blurb { margin-top: 4px; }
-.pub .role { font-size: 0.95rem; margin-top: 4px; }
-h3.theme { font-size: 1rem; font-weight: 600; color: var(--muted); margin: 22px 0 2px; }
-.other li { padding: 9px 0; border-top: 1px solid var(--rule); }
-.other li:first-child { border-top: 0; }
-.note { font-size: 0.9rem; color: var(--muted); }
-.awards li { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 4px 0; }
-.exp li { padding: 8px 0; }
-.exp .when { display: block; }
-footer { max-width: 820px; margin: 0 auto; padding: 16px 16px 48px; color: var(--muted); font-size: 0.88rem; }
-@media (max-width: 640px) {
-  main { padding-top: 24px; }
-  h1 { font-size: 1.65rem; }
-  .top { grid-template-columns: 1fr; }
-  .top img { max-width: 220px; order: -1; }
-  .news li, .awards li { grid-template-columns: 1fr; gap: 0; }
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 40px); }
+  .hero { min-height: 0; } .hero nav { gap: 0 20px; padding: 8px 0; }
+  .stage { grid-template-columns: 1fr; gap: 0; } .intro { padding: 12px 0 18px; }
+  .me { height: 300px; justify-self: center; object-position: 50% 100%; }
+  .strip { grid-template-columns: repeat(3, 1fr); padding: 4px 0; }
+  .strip a:hover { transform: none; box-shadow: none; }
+  .about, main > .wrap { padding-top: 60px; } .ask { padding: 60px 0 26px; }
+  .comic .words, .case .words { padding: 24px 20px; }
+  .tiles, .posters, .rows, .pair { grid-template-columns: 1fr; }
+  .tile, .tile:nth-child(odd) { padding: 28px 20px 32px; }
+  .dated.two { columns: 1; } .dated li { grid-template-columns: 78px 1fr; }
+  .hud .film { padding: 12px; }
 }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<main>
-
-<section class="top" aria-label="Introduction">
-  <div>
-    <h1>Dao Sy Duy Minh</h1>
-    <p class="sub">Final-year AI undergraduate, VNUHCM University of Science, Ho Chi Minh City, Vietnam</p>
-    <p>I am finishing a B.Sc. in Artificial Intelligence at VNUHCM University of Science (Sep 2023 to Jul 2027, expected). I want foundation models to be safe when they plan and act for robots.</p>
-    <p>A robot driven by a foundation model can fail in two ways: it misreads the world when conditions get worse, or its model makes a decision that ignores what is at stake. My research follows both. I test how language-model agents decide when others depend on them, and found that they cooperate without adapting to risk. I correct those decisions without retraining. And I build drone perception that keeps working in bad weather and on damaged images. I work with <a href="https://warwick.ac.uk/fac/sci/dcs/people/long_tran-thanh/">Prof. Long Tran-Thanh</a> (University of Warwick) and <a href="https://research.tees.ac.uk/en/persons/the-anh-han/">Prof. The Anh Han</a> (Teesside University).</p>
-    <p>I am an R&amp;D engineer at Compact AI, where I build edge AI for drones in a joint project with Realtime Robotics, and a research assistant in the Software Engineering Lab at my university with Assoc. Prof. Nguyen Van Vu. I am applying for PhD programmes starting in 2027 on safe foundation models for robotics.</p>
-    <p class="interests"><strong>Research interests:</strong> safe foundation models for robotics; LLM agent behaviour and multi-agent cooperation; reliable UAV perception.</p>
-    <ul class="links" aria-label="Links">
-      <li><a href="mailto:23122041@student.hcmus.edu.vn">Email</a></li>
-      <li><a href="cv.pdf">CV</a></li>
-      <li><a href="https://scholar.google.com/citations?user=CfnK0icAAAAJ">Google Scholar</a></li>
-      <li><a href="https://github.com/technoob05">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/loser1">LinkedIn</a></li>
-      <li><a href="https://facebook.com/learningaiwithlosers">Learning AI with Losers</a></li>
-    </ul>
-    <p class="note" style="margin-top:10px">23122041 [at] student.hcmus.edu.vn</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero" id="top">
+  <nav class="wrap" aria-label="Main">
+    <a href="#films">Papers</a><a href="#posters">Posters</a><a href="#news">News</a><a href="#awards">Awards</a><a href="cv.pdf">CV</a>
+  </nav>
+  <div class="wrap stage">
+    <div class="intro">
+      <h1>Dao Sy <br>Duy Minh</h1>
+      <p class="aim">I want foundation models to be safe when they plan and act for robots.</p>
+      <p class="sub">Final-year AI undergraduate, VNUHCM University of Science, Ho Chi Minh City. Applying for PhD programmes starting in 2027.</p>
+      <p class="go"><a href="mailto:23122041@student.hcmus.edu.vn">Email</a> <a href="https://scholar.google.com/citations?user=CfnK0icAAAAJ">Google Scholar</a> <a href="https://github.com/technoob05">GitHub</a> <a href="https://www.linkedin.com/in/loser1">LinkedIn</a></p>
+    </div>
+    <img class="me" src="images/portrait.webp" width="491" height="638" alt="Portrait photo of Dao Sy Duy Minh">
   </div>
-  <img src="images/profile.png" width="463" height="624" alt="Portrait photo of Dao Sy Duy Minh">
+  <div class="strip" role="group" aria-label="Nine papers, nine films">
+      <a href="#payoff-scaling" data-w="comic" style="--n:0"><img src="films/payoff-scaling-title.jpg" width="480" height="270" alt="Payoff Scaling"></a>
+      <a href="#collective-risk" data-w="arcade" style="--n:1"><img src="films/collective-risk-title.jpg" width="480" height="270" alt="Cooperation Without Adaptation"></a>
+      <a href="#disca" data-w="airmail" style="--n:2"><img src="films/disca-title.jpg" width="480" height="270" alt="DISCA"></a>
+      <a href="#skypart" data-w="hud" style="--n:3"><img src="films/skypart-title.jpg" width="480" height="270" alt="SkyPart"></a>
+      <a href="#wbprior" data-w="case" style="--n:4"><img src="films/wbprior-title.jpg" width="480" height="270" alt="WBPrior"></a>
+      <a href="#compose" data-w="brick" style="--n:5"><img src="films/compose-title.jpg" width="480" height="270" alt="COMPOSE"></a>
+      <a href="#mist" data-w="forest" style="--n:6"><img src="films/mist-title.jpg" width="480" height="270" alt="MIST"></a>
+      <a href="#pr-triage" data-w="ward" style="--n:7"><img src="films/pr-triage-title.jpg" width="480" height="270" alt="PR Triage"></a>
+      <a href="#llm-game-theory" data-w="cards" style="--n:8"><img src="films/llm-game-theory-title.jpg" width="480" height="270" alt="LLM Agents and Game Theory"></a>
+  </div>
+</header>
+
+<main id="main">
+<section class="wrap about" aria-label="About">
+  <div class="lead"><p>A robot driven by a foundation model can fail in two ways: it misreads the world when conditions get worse, or its model makes a decision that ignores what is at stake. My research follows both. I test how language-model agents decide when others depend on them, and found that they cooperate without adapting to risk. I correct those decisions without retraining. And I build drone perception that keeps working in bad weather and on damaged images. I work with <a href="https://warwick.ac.uk/fac/sci/dcs/people/long_tran-thanh/">Prof. Long Tran-Thanh</a> (University of Warwick) and <a href="https://research.tees.ac.uk/en/persons/the-anh-han/">Prof. The Anh Han</a> (Teesside University).</p></div>
+  <div class="more"><p>I am finishing a B.Sc. in Artificial Intelligence at VNUHCM University of Science (Sep 2023 to Jul 2027, expected).</p>
+  <p>I am an R&amp;D engineer at Compact AI, where I build edge AI for drones in a joint project with Realtime Robotics, and a research assistant in the Software Engineering Lab at my university with Assoc. Prof. Nguyen Van Vu. I am applying for PhD programmes starting in 2027 on safe foundation models for robotics.</p>
+  <p><strong>Research interests:</strong> safe foundation models for robotics; LLM agent behaviour and multi-agent cooperation; reliable UAV perception.</p></div>
 </section>
 
-<h2 id="news">News</h2>
-<ul class="plain news">
+<section id="films" aria-labelledby="q1">
+  <h2 class="wrap ask" id="q1">Do language-model agents respond to what is at stake?</h2>
+<article class="band comic" id="payoff-scaling">
+  <div class="wrap">
+    <div class="film">
+      <a class="screen" href="https://technoob05.github.io/payoff-scaling-page/assets/payoff-scaling.mp4" data-film="Payoff Scaling" aria-label="Watch the Payoff Scaling film, 1:46">
+        <video src="films/payoff-scaling.mp4" poster="films/payoff-scaling.jpg" width="960" height="540" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+        <span class="play"><i></i>Watch the film <b>1:46</b></span>
+      </a>
+    </div>
+    <div class="words">
+      <p class="venue"><em>Interface Focus</em> (Royal Society), accepted Nov 2026</p>
+      <h3>Payoff Scaling Shapes Cooperation in LLM Agents across Languages</h3>
+      <p class="blurb">In a repeated Prisoner's Dilemma with about 12,000 agent pairs in five languages, agents cooperate more as the stakes rise, the opposite of what game theory predicts. The language of the prompt shifts their strategy about as much as the choice of model.</p>
+      <p class="role"><strong>My role:</strong> Designed the payoff-scaling and prompt-language experiments, wrote the paper and led the revision after peer review.</p>
+      <p class="authors">Trung-Kiet Huynh, <strong>Dao Sy Duy Minh</strong>, et al., The Anh Han</p>
+      <p class="go"><a href="https://arxiv.org/abs/2601.19082">arXiv</a> <a href="https://technoob05.github.io/payoff-scaling-page/">Project page</a></p>
+    </div>
+  </div>
+</article>
+<article class="band arcade" id="collective-risk">
+  <div class="wrap">
+    <div class="film">
+      <a class="screen" href="https://technoob05.github.io/collective-risk-page/assets/collective-risk.mp4" data-film="Cooperation Without Adaptation" aria-label="Watch the Cooperation Without Adaptation film, 2:00">
+        <video src="films/collective-risk.mp4" poster="films/collective-risk.jpg" width="960" height="540" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+        <span class="play"><i></i>Watch the film <b>2:00</b></span>
+      </a>
+    </div>
+    <div class="words">
+      <p class="venue"><em>AAMAS 2027</em>, Main Track (Proceedings)</p>
+      <h3>Cooperation Without Adaptation: LLM Agents in a <span class="nb">Collective-Risk</span> Dilemma</h3>
+      <p class="blurb">Is that cooperation a choice? Five production models gave the same fair share to a shared pool at every level of risk, even when they could name the action that paid more. Cooperative self-play is not evidence that an agent adapts to incentives.</p>
+      <p class="role"><strong>My role:</strong> Built the game harness and ran the five models, carried out the evolutionary selection analysis, and wrote the paper.</p>
+      <p class="authors">Trung-Kiet Huynh, <strong>Dao Sy Duy Minh</strong>, Chi-Nguyen Tran, Phu-Hoa Pham, Phu-Quy Nguyen-Lam, Le Hong Trang, The Anh Han</p>
+      <p class="go"><a href="https://arxiv.org/abs/2610.22882">arXiv</a> <a href="https://technoob05.github.io/collective-risk-page/">Project page</a></p>
+    </div>
+  </div>
+</article>
+<article class="band airmail" id="disca">
+  <div class="wrap">
+    <div class="film">
+      <a class="screen" href="https://technoob05.github.io/disca-page/assets/disca.mp4" data-film="DISCA" aria-label="Watch the DISCA film, 2:18">
+        <video src="films/disca.mp4" poster="films/disca.jpg" width="960" height="540" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+        <span class="play"><i></i>Watch the film <b>2:18</b></span>
+      </a>
+    </div>
+    <div class="words">
+      <p class="venue"><em>NeurIPS 2026</em>, Main Track</p>
+      <h3>Training-Free Cultural Alignment of Large Language Models via Persona Disagreement (DISCA)</h3>
+      <p class="blurb">Corrects a frozen model's decisions at the moment of use. Disagreement among culturally grounded personas sets how strongly to adjust, with no retraining, and cuts cultural misalignment by 10 to 24% across 20 countries.</p>
+      <p class="role"><strong>My role:</strong> Proposed the persona-disagreement idea and method, designed and ran the experiments, wrote the paper and led the rebuttal.</p>
+      <p class="authors"><strong>Dao Sy Duy Minh</strong>, Huynh Trung Kiet, Tuan Nguyen, Chi-Nguyen Tran, Pham Phu Hoa, Nguyen Lam Phu Quy, The Anh Han, Long Tran-Thanh</p>
+      <p class="go"><a href="https://arxiv.org/abs/2605.10843">arXiv</a> <a href="https://technoob05.github.io/disca-page/">Project page</a></p>
+    </div>
+  </div>
+</article>
+  <h2 class="wrap ask">Can a robot's perception survive bad conditions?</h2>
+<article class="band hud flip" id="skypart">
+  <div class="wrap">
+    <div class="film">
+      <a class="screen" href="films/skypart-full.mp4" data-film="SkyPart" aria-label="Watch the SkyPart film, 2:06">
+        <video src="films/skypart.mp4" poster="films/skypart.jpg" width="960" height="540" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+        <span class="play"><i></i>Watch the film <b>2:06</b></span>
+      </a>
+    </div>
+    <div class="words">
+      <p class="venue"><em>NeurIPS 2026</em>, Main Track</p>
+      <h3>Weather-Robust <span class="nb">Cross-View</span> <span class="nb">Geo-Localization</span> via <span class="nb">Prototype-Based</span> Semantic Part Discovery (SkyPart)</h3>
+      <p class="blurb">A drone without satellite navigation matches its camera view to a satellite map through learned semantic parts such as roads and building blocks. With about 27M parameters, its advantage grows under ten simulated weather conditions.</p>
+      <p class="role"><strong>My role:</strong> Proposed the semantic-part idea, wrote the model and training loss, ran the experiments, and co-wrote the paper and the rebuttal.</p>
+      <p class="authors">Chi-Nguyen Tran, <strong>Dao Sy Duy Minh</strong>, Huynh Trung Kiet, Nguyen Lam Phu Quy, Pham Phu Hoa, Long Tran-Thanh</p>
+      <p class="go"><a href="https://arxiv.org/abs/2605.11654">arXiv</a> <a href="https://chisngyen.github.io/SkyPart/">Project page</a> <a href="https://chisngyen.github.io/SkyPart/skypart_neurips2026_poster.pdf">Poster</a></p>
+    </div>
+  </div>
+</article>
+<article class="band case flip" id="wbprior">
+  <div class="wrap">
+    <div class="film">
+      <a class="screen" href="https://technoob05.github.io/WBPrior-page/assets/wbprior.mp4" data-film="WBPrior" aria-label="Watch the WBPrior film, 2:39">
+        <video src="films/wbprior.mp4" poster="films/wbprior.jpg" width="960" height="540" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+        <span class="play"><i></i>Watch the film <b>2:39</b></span>
+      </a>
+    </div>
+    <div class="words">
+      <p class="venue"><em>ICLR 2027</em>. First author.</p>
+      <h3>Wasserstein-Barycenter Parts for Robust Visual Retrieval (WBPrior)</h3>
+      <p class="blurb">Once a part is found, what should it keep? Keeping only its mean loses accuracy on damaged images. Representing each part as a Wasserstein barycenter of Gaussians removes this loss and improves the robustness of seven published retrievers.</p>
+      <p class="role"><strong>My role:</strong> Proposed the idea, derived the method, wrote the code, ran the experiments, wrote the paper and led the rebuttal.</p>
+      <p class="authors"><strong>Dao Sy Duy Minh</strong>, Chi-Nguyen Tran, Trung-Kiet Huynh, Phu-Hoa Pham, Phu-Quy Nguyen-Lam, Long Tran-Thanh</p>
+      <p class="go"><a href="https://technoob05.github.io/WBPrior-page/">Project page</a> <a href="https://technoob05.github.io/WBPrior-page/assets/poster.pdf">Poster</a></p>
+    </div>
+  </div>
+</article>
+  <p class="wrap note after">On the five papers above I am first author or co-first author (equal contribution). Full list on <a href="https://scholar.google.com/citations?user=CfnK0icAAAAJ">Google Scholar</a>.</p>
+</section>
+
+<section aria-labelledby="also">
+  <h2 class="wrap ask" id="also">More papers with a film</h2>
+  <div class="tiles">
+  <article class="tile brick" id="compose">
+    <a class="screen" href="https://technoob05.github.io/compose-page/assets/compose.mp4" data-film="COMPOSE" aria-label="Watch the COMPOSE film, 2:18">
+        <video src="films/compose.mp4" poster="films/compose.jpg" width="960" height="540" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+        <span class="play"><i></i>Watch the film <b>2:18</b></span>
+      </a>
+    <p class="venue">NeurIPS 2026</p>
+    <h3>Unlocking Compositional Generalization in Continual Few-Shot Learning</h3>
+    <p class="authors">Phu-Quy Nguyen-Lam, Phu-Hoa Pham, <strong>Dao Sy Duy Minh</strong>, Chi-Nguyen Tran, Huynh Trung Kiet, Long Tran-Thanh</p>
+    <p class="go"><a href="https://arxiv.org/abs/2605.11710">arXiv</a> <a href="https://technoob05.github.io/compose-page/">Project page</a></p>
+  </article>
+  <article class="tile forest" id="mist">
+    <a class="screen" href="https://technoob05.github.io/mist-page/assets/mist.mp4" data-film="MIST" aria-label="Watch the MIST film, 2:42">
+        <video src="films/mist.mp4" poster="films/mist.jpg" width="960" height="540" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+        <span class="play"><i></i>Watch the film <b>2:42</b></span>
+      </a>
+    <p class="venue">NeurIPS 2026</p>
+    <h3>MIST: Reliable Streaming Decision Trees for Online Class-Incremental Learning via McDiarmid Bound</h3>
+    <p class="authors">Phu-Hoa Pham, Chi-Nguyen Tran, Nguyen Lam Phu Quy, <strong>Dao Sy Duy Minh</strong>, Huynh Trung Kiet, Long Tran-Thanh</p>
+    <p class="go"><a href="https://arxiv.org/abs/2605.11617">arXiv</a> <a href="https://technoob05.github.io/mist-page/">Project page</a></p>
+  </article>
+  <article class="tile ward" id="pr-triage">
+    <a class="screen" href="https://technoob05.github.io/pr-triage-page/assets/pr-triage.mp4" data-film="PR Triage" aria-label="Watch the PR Triage film, 2:14">
+        <video src="films/pr-triage.mp4" poster="films/pr-triage.jpg" width="960" height="540" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+        <span class="play"><i></i>Watch the film <b>2:14</b></span>
+      </a>
+    <p class="venue">MSR 2026 (ACM), co-first and corresponding author</p>
+    <h3>Early-Stage Prediction of Review Effort in AI-Generated Pull Requests</h3>
+    <p class="authors"><strong>Dao Sy Duy Minh</strong>, Huynh Trung Kiet, Nguyen Lam Phu Quy, Pham Phu Hoa, et al.</p>
+    <p class="go"><a href="https://arxiv.org/abs/2601.00753">arXiv</a> <a href="https://doi.org/10.1145/3793302.3793609">DOI</a> <a href="https://technoob05.github.io/pr-triage-page/">Project page</a> <a href="https://zenodo.org/records/25551173">Code</a></p>
+  </article>
+  <article class="tile cards" id="llm-game-theory">
+    <a class="screen" href="https://technoob05.github.io/llm-game-theory-page/assets/llm-game-theory.mp4" data-film="LLM Agents and Game Theory" aria-label="Watch the LLM Agents and Game Theory film, 2:13">
+        <video src="films/llm-game-theory.mp4" poster="films/llm-game-theory.jpg" width="960" height="540" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+        <span class="play"><i></i>Watch the film <b>2:13</b></span>
+      </a>
+    <p class="venue">Preprint, arXiv 2025</p>
+    <h3>Understanding LLM Agent Behaviours via Game Theory: Strategy Recognition, Biases and Multi-Agent Dynamics</h3>
+    <p class="authors">Trung-Kiet Huynh, <strong>Duy-Minh Dao-Sy</strong>, et al.</p>
+    <p class="go"><a href="https://arxiv.org/abs/2512.07462">arXiv</a> <a href="https://technoob05.github.io/llm-game-theory-page/">Project page</a></p>
+  </article>
+  </div>
+</section>
+
+<section class="wrap" id="posters" aria-labelledby="hp">
+  <h2 id="hp">Posters</h2>
+  <div class="posters">
+    <a href="https://technoob05.github.io/WBPrior-page/assets/poster.pdf"><img src="posters/wbprior.jpg" width="1600" height="758" loading="lazy" alt="WBPrior poster for ICLR 2027"><span>WBPrior, ICLR 2027 (PDF)</span></a>
+    <a href="https://chisngyen.github.io/SkyPart/skypart_neurips2026_poster.pdf"><img src="posters/skypart.jpg" width="1600" height="1029" loading="lazy" alt="SkyPart poster for NeurIPS 2026"><span>SkyPart, NeurIPS 2026 (PDF)</span></a>
+  </div>
+</section>
+
+<section class="wrap" id="other" aria-labelledby="ho">
+  <h2 id="ho">Other publications and preprints</h2>
+  <ul class="rows">
+  <li><h3>MEMRES: A Memory-Augmented Resolver with Confidence Cascade for Agentic Python Dependency Resolution</h3><p><strong>Dao Sy Duy Minh</strong>, Tran Chi Nguyen, Huynh Trung Kiet, Pham Phu Hoa, Nguyen Lam Phu Quy, Vu Nguyen</p><p class="note">FSE 2026 AIWare Companion (ACM), 1st place in the FSE-AIWare 2026 competition / <a href="https://doi.org/10.1145/3803437.3808242">DOI</a></p></li>
+<li><h3>Visual Robustness and Neural Alignment in a Shared Foraging Task: The Mouse vs. AI Benchmark</h3><p><strong>Dao Sy Duy Minh</strong> with co-authors</p><p class="note">NeurIPS 2026, Evaluations and Datasets Track. No public link yet. Related winning-solution report: <a href="https://arxiv.org/abs/2602.00982">Navigating Simply, Aligning Deeply: Winning Solutions for Mouse vs. AI 2025</a>.</p></li>
+<li><h3>RoadFury at the ICST 2026 Tool Competition, Self-Driving Car Testing Track</h3><p>Chi-Nguyen Tran, <strong>Dao Sy Duy Minh</strong>, Huynh Trung Kiet, Pham Phu Hoa, Nguyen Lam Phu Quy</p><p class="note">IEEE ICST 2026 / <a href="https://doi.org/10.1109/ICST69053.2026.00071">DOI</a></p></li>
+<li><h3>HCMUS RepeatedGames at SemEval-2026 Task 12: CausalRAG</h3><p><strong>Duy Minh Dao Sy</strong>, Nguyen Tran, Trung Kiet Huynh, Phu Quy Nguyen Lam, Phu-Hoa Pham</p><p class="note">SemEval 2026 / <a href="https://aclanthology.org/2026.semeval-1.59/">ACL Anthology</a></p></li>
+<li><h3>DRAGON: Dual-Encoder Retrieval with Guided Ontology Reasoning for Medical Normalization</h3><p><strong>Dao Sy Duy Minh</strong>, Nguyen Lam Phu Quy, Pham Phu Hoa, Tran Chi Nguyen, Huynh Trung Kiet, Truong Bao Tran</p><p class="note">ALTA 2025 / <a href="https://aclanthology.org/2025.alta-main.18/">ACL Anthology</a></p></li>
+<li><h3>Humans Are More Diverse: Frontier LLMs Show Extreme Policies in Idealised AI Development Races</h3><p>Phu Hoa Pham, <strong>Duy Minh Dao Sy</strong>, et al., The Anh Han</p><p class="note">Preprint, arXiv 2026 / <a href="https://arxiv.org/abs/2608.01193">arXiv</a></p></li>
+  </ul>
+</section>
+
+<section class="wrap" id="news" aria-labelledby="hn">
+  <h2 id="hn">News</h2>
+  <ul class="dated">
+  <li><span class="date">Dec 2026</span><span>Nine papers now have a short film. <a href="#films">Pick one</a>.</span></li>
   <li><span class="date">Dec 2026</span><span>Cooperation Without Adaptation accepted to the AAMAS 2027 main track (Proceedings), as co-first author.</span></li>
   <li><span class="date">Dec 2026</span><span>WBPrior accepted at ICLR 2027, as first author.</span></li>
   <li><span class="date">Nov 2026</span><span>Our team HCMUS-TheFangs reached the semifinal (Top 12 of nearly 1,000 teams) of AI Thuc Chien 2026, a national AI competition broadcast on Vietnam Television (VTV).</span></li>
@@ -124,116 +381,12 @@ footer { max-width: 820px; margin: 0 auto; padding: 16px 16px 48px; color: var(-
   <li><span class="date">2026</span><span>1st place at SemEval-2026 Task 11, and 1st place in the FSE-AIWare 2026 competition.</span></li>
   <li><span class="date">Aug 2026</span><span>Best Presentation at the SoICT Summer School on Edge AI, HUST.</span></li>
   <li><span class="date">2025</span><span>1st place in both tracks of the NeurIPS 2025 Mouse vs. AI Robust Foraging Competition.</span></li>
-</ul>
+  </ul>
+</section>
 
-<h2 id="selected">Selected Publications</h2>
-<p class="note">Papers on which I am first author or co-first author (equal contribution). Full list on <a href="https://scholar.google.com/citations?user=CfnK0icAAAAJ">Google Scholar</a>.</p>
-
-<h3 class="theme">Do language-model agents respond to what is at stake?</h3>
-
-<article class="pub">
-  <div class="title">Payoff Scaling Shapes Cooperation in LLM Agents across Languages</div>
-  <div class="authors">Trung-Kiet Huynh, <strong>Dao Sy Duy Minh</strong>, et al., The Anh Han</div>
-  <div class="venue"><em>Interface Focus</em> (Royal Society), accepted Nov 2026</div>
-  <div class="blurb">In a repeated Prisoner's Dilemma with about 12,000 agent pairs in five languages, agents cooperate more as the stakes rise, the opposite of what game theory predicts. The language of the prompt shifts their strategy about as much as the choice of model.</div>
-  <div class="role"><strong>My role:</strong> Designed the payoff-scaling and prompt-language experiments, wrote the paper and led the revision after peer review.</div>
-  <div class="plinks"><a href="https://arxiv.org/abs/2601.19082">arXiv</a> / <a href="https://technoob05.github.io/payoff-scaling-page/">Project page and video</a></div>
-</article>
-
-<article class="pub">
-  <div class="title">Cooperation Without Adaptation: LLM Agents in a Collective-Risk Dilemma</div>
-  <div class="authors">Trung-Kiet Huynh, <strong>Dao Sy Duy Minh</strong>, Chi-Nguyen Tran, Phu-Hoa Pham, Phu-Quy Nguyen-Lam, Le Hong Trang, The Anh Han</div>
-  <div class="venue"><em>AAMAS 2027</em>, Main Track (Proceedings)</div>
-  <div class="blurb">Is that cooperation a choice? Five production models gave the same fair share to a shared pool at every level of risk, even when they could name the action that paid more. Cooperative self-play is not evidence that an agent adapts to incentives.</div>
-  <div class="role"><strong>My role:</strong> Built the game harness and ran the five models, carried out the evolutionary selection analysis, and wrote the paper.</div>
-  <div class="plinks"><a href="https://arxiv.org/abs/2610.22882">arXiv</a> / <a href="https://technoob05.github.io/collective-risk-page/">Project page and video</a></div>
-</article>
-
-<article class="pub">
-  <div class="title">Training-Free Cultural Alignment of Large Language Models via Persona Disagreement (DISCA)</div>
-  <div class="authors"><strong>Dao Sy Duy Minh</strong>, Huynh Trung Kiet, Tuan Nguyen, Chi-Nguyen Tran, Pham Phu Hoa, Nguyen Lam Phu Quy, The Anh Han, Long Tran-Thanh</div>
-  <div class="venue"><em>NeurIPS 2026</em>, Main Track</div>
-  <div class="blurb">Corrects a frozen model's decisions at the moment of use. Disagreement among culturally grounded personas sets how strongly to adjust, with no retraining, and cuts cultural misalignment by 10 to 24% across 20 countries.</div>
-  <div class="role"><strong>My role:</strong> Proposed the persona-disagreement idea and method, designed and ran the experiments, wrote the paper and led the rebuttal.</div>
-  <div class="plinks"><a href="https://arxiv.org/abs/2605.10843">arXiv</a> / <a href="https://technoob05.github.io/disca-page/">Project page and video</a></div>
-</article>
-
-<h3 class="theme">Can a robot's perception survive bad conditions?</h3>
-
-<article class="pub">
-  <div class="title">Weather-Robust Cross-View Geo-Localization via Prototype-Based Semantic Part Discovery (SkyPart)</div>
-  <div class="authors">Chi-Nguyen Tran, <strong>Dao Sy Duy Minh</strong>, Huynh Trung Kiet, Nguyen Lam Phu Quy, Pham Phu Hoa, Long Tran-Thanh</div>
-  <div class="venue"><em>NeurIPS 2026</em>, Main Track</div>
-  <div class="blurb">A drone without satellite navigation matches its camera view to a satellite map through learned semantic parts such as roads and building blocks. With about 27M parameters, its advantage grows under ten simulated weather conditions.</div>
-  <div class="role"><strong>My role:</strong> Proposed the semantic-part idea, wrote the model and training loss, ran the experiments, and co-wrote the paper and the rebuttal.</div>
-  <div class="plinks"><a href="https://arxiv.org/abs/2605.11654">arXiv</a> / <a href="https://chisngyen.github.io/SkyPart/">Project page</a></div>
-</article>
-
-<article class="pub">
-  <div class="title">Wasserstein-Barycenter Parts for Robust Visual Retrieval (WBPrior)</div>
-  <div class="authors"><strong>Dao Sy Duy Minh</strong>, Chi-Nguyen Tran, Trung-Kiet Huynh, Phu-Hoa Pham, Phu-Quy Nguyen-Lam, Long Tran-Thanh</div>
-  <div class="venue"><em>ICLR 2027</em>. First author.</div>
-  <div class="blurb">Once a part is found, what should it keep? Keeping only its mean loses accuracy on damaged images. Representing each part as a Wasserstein barycenter of Gaussians removes this loss and improves the robustness of seven published retrievers.</div>
-  <div class="role"><strong>My role:</strong> Proposed the idea, derived the method, wrote the code, ran the experiments, wrote the paper and led the rebuttal.</div>
-  <div class="plinks"><a href="https://technoob05.github.io/WBPrior-page/">Project page and video</a></div>
-</article>
-
-<h2 id="other">Other Publications and Preprints</h2>
-<ul class="plain other">
-  <li>
-    <div><strong>Early-Stage Prediction of Review Effort in AI-Generated Pull Requests</strong></div>
-    <div><strong>Dao Sy Duy Minh</strong>, Huynh Trung Kiet, Nguyen Lam Phu Quy, Pham Phu Hoa, et al.</div>
-    <div class="note">MSR 2026 (ACM), co-first and corresponding author / <a href="https://doi.org/10.1145/3793302.3793609">DOI</a> / <a href="https://technoob05.github.io/pr-triage-page/">Project page and video</a></div>
-  </li>
-  <li>
-    <div><strong>MEMRES: A Memory-Augmented Resolver with Confidence Cascade for Agentic Python Dependency Resolution</strong></div>
-    <div><strong>Dao Sy Duy Minh</strong>, Tran Chi Nguyen, Huynh Trung Kiet, Pham Phu Hoa, Nguyen Lam Phu Quy, Vu Nguyen</div>
-    <div class="note">FSE 2026 AIWare Companion (ACM), 1st place in the FSE-AIWare 2026 competition / <a href="https://doi.org/10.1145/3803437.3808242">DOI</a></div>
-  </li>
-  <li>
-    <div><strong>Unlocking Compositional Generalization in Continual Few-Shot Learning</strong></div>
-    <div>Phu-Quy Nguyen-Lam, Phu-Hoa Pham, <strong>Dao Sy Duy Minh</strong>, Chi-Nguyen Tran, Huynh Trung Kiet, Long Tran-Thanh</div>
-    <div class="note">NeurIPS 2026 / <a href="https://arxiv.org/abs/2605.11710">arXiv</a> / <a href="https://technoob05.github.io/compose-page/">Project page and video</a></div>
-  </li>
-  <li>
-    <div><strong>MIST: Reliable Streaming Decision Trees for Online Class-Incremental Learning via McDiarmid Bound</strong></div>
-    <div>Phu-Hoa Pham, Chi-Nguyen Tran, Nguyen Lam Phu Quy, <strong>Dao Sy Duy Minh</strong>, Huynh Trung Kiet, Long Tran-Thanh</div>
-    <div class="note">NeurIPS 2026 / <a href="https://arxiv.org/abs/2605.11617">arXiv</a> / <a href="https://technoob05.github.io/mist-page/">Project page and video</a></div>
-  </li>
-  <li>
-    <div><strong>Visual Robustness and Neural Alignment in a Shared Foraging Task: The Mouse vs. AI Benchmark</strong></div>
-    <div><strong>Dao Sy Duy Minh</strong> with co-authors</div>
-    <div class="note">NeurIPS 2026, Evaluations and Datasets Track. No public link yet. Related winning-solution report: <a href="https://arxiv.org/abs/2602.00982">Navigating Simply, Aligning Deeply: Winning Solutions for Mouse vs. AI 2025</a>.</div>
-  </li>
-  <li>
-    <div><strong>RoadFury at the ICST 2026 Tool Competition, Self-Driving Car Testing Track</strong></div>
-    <div>Chi-Nguyen Tran, <strong>Dao Sy Duy Minh</strong>, Huynh Trung Kiet, Pham Phu Hoa, Nguyen Lam Phu Quy</div>
-    <div class="note">IEEE ICST 2026 / <a href="https://doi.org/10.1109/ICST69053.2026.00071">DOI</a></div>
-  </li>
-  <li>
-    <div><strong>HCMUS RepeatedGames at SemEval-2026 Task 12: CausalRAG</strong></div>
-    <div><strong>Duy Minh Dao Sy</strong>, Nguyen Tran, Trung Kiet Huynh, Phu Quy Nguyen Lam, Phu-Hoa Pham</div>
-    <div class="note">SemEval 2026 / <a href="https://aclanthology.org/2026.semeval-1.59/">ACL Anthology</a></div>
-  </li>
-  <li>
-    <div><strong>DRAGON: Dual-Encoder Retrieval with Guided Ontology Reasoning for Medical Normalization</strong></div>
-    <div><strong>Dao Sy Duy Minh</strong>, Nguyen Lam Phu Quy, Pham Phu Hoa, Tran Chi Nguyen, Huynh Trung Kiet, Truong Bao Tran</div>
-    <div class="note">ALTA 2025 / <a href="https://aclanthology.org/2025.alta-main.18/">ACL Anthology</a></div>
-  </li>
-  <li>
-    <div><strong>Understanding LLM Agent Behaviours via Game Theory: Strategy Recognition, Biases and Multi-Agent Dynamics</strong></div>
-    <div>Trung-Kiet Huynh, <strong>Duy-Minh Dao-Sy</strong>, et al.</div>
-    <div class="note">Preprint, arXiv 2025 / <a href="https://arxiv.org/abs/2512.07462">arXiv</a> / <a href="https://technoob05.github.io/llm-game-theory-page/">Project page and video</a></div>
-  </li>
-  <li>
-    <div><strong>Humans Are More Diverse: Frontier LLMs Show Extreme Policies in Idealised AI Development Races</strong></div>
-    <div>Phu Hoa Pham, <strong>Duy Minh Dao Sy</strong>, et al., The Anh Han</div>
-    <div class="note">Preprint, arXiv 2026 / <a href="https://arxiv.org/abs/2608.01193">arXiv</a></div>
-  </li>
-</ul>
-
-<h2 id="awards">Awards</h2>
-<ul class="plain awards">
+<section class="wrap" id="awards" aria-labelledby="ha">
+  <h2 id="ha">Awards</h2>
+  <ul class="dated two">
   <li><span class="yr">2026</span><span>Semifinalist, Top 12 of nearly 1,000 teams, AI Thuc Chien 2026 (national AI competition broadcast on VTV), team HCMUS-TheFangs</span></li>
   <li><span class="yr">2026</span><span>1st Place, SemEval-2026 Task 11</span></li>
   <li><span class="yr">2026</span><span>1st Place, FSE-AIWare 2026 competition</span></li>
@@ -248,23 +401,60 @@ footer { max-width: 820px; margin: 0 auto; padding: 16px 16px 48px; color: var(-
   <li><span class="yr">2025</span><span>National Third Prize, Vietnam Student AI Olympiad</span></li>
   <li><span class="yr">2025</span><span>2nd Runner-up, National Demo Day, GDGoC Hackathon Vietnam (NutriCare Agents)</span></li>
   <li><span class="yr">2025</span><span>First Prize, STARTWELL Student Wellness Hackathon, VNUHCM University of Science</span></li>
-</ul>
+  </ul>
+</section>
 
-<h2 id="experience">Experience</h2>
-<ul class="plain exp">
+<section class="wrap pair" id="experience">
+  <div><h2>Experience</h2><ul class="exp">
   <li><strong>R&amp;D Engineer</strong>, Compact AI, Ho Chi Minh City. Edge AI for drones, in a joint project with Realtime Robotics<span class="when">Feb 2026 to present</span></li>
   <li><strong>Research Assistant</strong>, Software Engineering Lab, VNUHCM University of Science, with Assoc. Prof. Nguyen Van Vu<span class="when">2026 to present</span></li>
   <li><strong>B.Sc. in Artificial Intelligence</strong>, VNUHCM University of Science<span class="when">Sep 2023 to Jul 2027 (expected)</span></li>
-</ul>
-
-<h2 id="community">Community</h2>
-<ul class="plain exp">
+</ul></div>
+  <div><h2 id="community">Community</h2><ul class="exp">
   <li><strong>Founder, <a href="https://facebook.com/learningaiwithlosers">Learning AI with Losers</a></strong><span class="when">Oct 2024 to present</span>A free AI learning community in Vietnamese, with 22 explainer videos and 6 podcast episodes, and about 4,000 followers.</li>
-</ul>
-
+</ul></div>
+</section>
 </main>
+
 <footer>
-  Dao Sy Duy Minh, Ho Chi Minh City, Vietnam. Last updated December 2026.
+  <div class="wrap">
+    <p class="bye">Working on safe robots too? <a href="mailto:23122041@student.hcmus.edu.vn">Write to me</a>.</p>
+    <p>23122041 [at] student.hcmus.edu.vn. Ho Chi Minh City, Vietnam. Last updated December 2026.</p>
+  </div>
 </footer>
+
+<dialog id="cinema" aria-label="Film"><video controls playsinline></video><form method="dialog"><button>Close</button></form></dialog>
+<script>
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = document.querySelector('.hero'), box = document.getElementById('cinema'), film = box.querySelector('video');
+  document.querySelectorAll('.strip a').forEach(a => {
+    const on = () => { hero.dataset.w = a.dataset.w; }, off = () => { delete hero.dataset.w; };
+    a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') on(); });
+    a.addEventListener('pointerleave', off);
+    a.addEventListener('focus', () => { if (a.matches(':focus-visible')) on(); });
+    a.addEventListener('blur', off);
+  });
+  const loops = [...document.querySelectorAll('.screen video')];
+  if (!calm && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      e.target.dataset.seen = e.isIntersecting ? 1 : '';
+      if (e.isIntersecting && !box.open) e.target.play().catch(() => {}); else e.target.pause();
+    }), { threshold: .35 });
+    loops.forEach(v => io.observe(v));
+  }
+  document.querySelectorAll('.screen').forEach(a => a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || !box.showModal) return;
+    e.preventDefault();
+    box.setAttribute('aria-label', a.dataset.film + ' film');
+    film.src = a.href; box.showModal(); loops.forEach(v => v.pause()); film.play().catch(() => {});
+  }));
+  box.addEventListener('click', e => { if (e.target === box) box.close(); });
+  box.addEventListener('close', () => {
+    film.pause(); film.removeAttribute('src'); film.load();
+    if (!calm) loops.forEach(v => { if (v.dataset.seen) v.play().catch(() => {}); });
+  });
+})();
+</script>
 </body>
 </html>
