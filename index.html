@@ -133,7 +133,8 @@ h1 { font: 800 clamp(3.9rem, 9.8vw, 9.4rem)/1.02 Display, sans-serif; letter-spa
 
 main > .wrap { padding-top: 88px; }
 main > .wrap > h2 { margin-bottom: 26px; }
-.posters { display: grid; grid-template-columns: 1600fr 1171fr; gap: 24px; align-items: start; }
+.posters { display: grid; grid-template-columns: 2111fr 1555fr 1555fr; gap: 24px; align-items: start; }
+.posters.two { grid-template-columns: 1fr 1fr; margin-top: 12px; }
 .posters a { font-weight: 700; } .posters span { display: block; padding: 12px 0; }
 .posters img { width: 100%; outline: 1px solid var(--line); transition: transform .25s; } .posters a:hover img { transform: translateY(-4px); }
 .rows { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 56px; }
@@ -163,7 +164,7 @@ dialog button { position: absolute; right: 10px; top: 10px; font: 700 1rem Text,
   .strip a:hover { transform: none; box-shadow: none; }
   .about, main > .wrap { padding-top: 60px; } .ask { padding: 60px 0 26px; }
   .comic .words, .case .words { padding: 24px 20px; }
-  .tiles, .posters, .rows, .pair { grid-template-columns: 1fr; }
+  .tiles, .posters, .posters.two, .rows, .pair { grid-template-columns: 1fr; }
   .tile, .tile:nth-child(odd) { padding: 28px 20px 32px; }
   .dated.two { columns: 1; } .dated li { grid-template-columns: 78px 1fr; }
   .hud .film { padding: 12px; }
@@ -259,7 +260,7 @@ dialog button { position: absolute; right: 10px; top: 10px; font: 700 1rem Text,
       <p class="blurb">Corrects a frozen model's decisions at the moment of use. Disagreement among culturally grounded personas sets how strongly to adjust, with no retraining, and cuts cultural misalignment by 10 to 24% across 20 countries.</p>
       <p class="role"><strong>My role:</strong> Proposed the persona-disagreement idea and method, designed and ran the experiments, wrote the paper and led the rebuttal.</p>
       <p class="authors"><strong>Dao Sy Duy Minh</strong>, Huynh Trung Kiet, Tuan Nguyen, Chi-Nguyen Tran, Pham Phu Hoa, Nguyen Lam Phu Quy, The Anh Han, Long Tran-Thanh</p>
-      <p class="go"><a href="https://arxiv.org/abs/2605.10843">arXiv</a> <a href="https://technoob05.github.io/disca-page/">Project page</a></p>
+      <p class="go"><a href="https://arxiv.org/abs/2605.10843">arXiv</a> <a href="https://technoob05.github.io/disca-page/">Project page</a> <a href="https://technoob05.github.io/disca-page/assets/poster.pdf">Poster</a></p>
     </div>
   </div>
 </article>
@@ -354,6 +355,7 @@ dialog button { position: absolute; right: 10px; top: 10px; font: 700 1rem Text,
   <div class="posters">
     <a href="https://technoob05.github.io/WBPrior-page/assets/poster.pdf"><img src="posters/wbprior.jpg" width="1600" height="758" loading="lazy" alt="WBPrior poster for ICLR 2027"><span>WBPrior, ICLR 2027 (PDF)</span></a>
     <a href="https://chisngyen.github.io/SkyPart/skypart_neurips2026_poster.pdf"><img src="posters/skypart.jpg" width="1600" height="1029" loading="lazy" alt="SkyPart poster for NeurIPS 2026"><span>SkyPart, NeurIPS 2026 (PDF)</span></a>
+    <a href="https://technoob05.github.io/disca-page/assets/poster.pdf"><img src="posters/disca.jpg" width="1600" height="1029" loading="lazy" alt="DISCA poster for NeurIPS 2026"><span>DISCA, NeurIPS 2026 (PDF)</span></a>
   </div>
 </section>
 
