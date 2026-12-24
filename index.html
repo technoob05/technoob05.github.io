@@ -25,6 +25,8 @@
 @font-face { font-family: Airmail; src: url(fonts/airmail.woff2); font-display: swap; }
 @font-face { font-family: Hud; src: url(fonts/hud.woff2); font-display: swap; }
 @font-face { font-family: Case; src: url(fonts/case.woff2); font-display: swap; }
+@font-face { font-family: Dragon; src: url(fonts/dragon.woff2); font-display: swap; }
+@font-face { font-family: Denim; src: url(fonts/denim.woff2); font-display: swap; }
 @font-face { font-family: Shop; src: url(fonts/shop.woff2); font-display: swap; }
 @font-face { font-family: Ward; src: url(fonts/ward.woff2); font-display: swap; }
 @font-face { font-family: Brick; src: url(fonts/brick.woff2); font-display: swap; }
@@ -53,6 +55,8 @@ h2 { font: 800 clamp(1.7rem, 3vw, 2.4rem)/1.1 Display, sans-serif; letter-spacin
 .airmail { --g: #f4e9d2; --i: #1d2a4d; --f: Airmail; --k: #b52a22; }
 .hud { --g: #04170f; --i: #e4fff0; --f: Hud; --k: #4be892; }
 .case { --g: #b98048; --i: #2a1a0e; --f: Case; }
+.dragon { --g: #eed9ae; --i: #211a17; --f: Dragon; }
+.denim { --g: #24365f; --i: #fff4df; --f: Denim; }
 .shop { --g: #f6b52e; --i: #22262f; --f: Shop; }
 .ward { --g: #d9f0ec; --i: #0f2f3a; --f: Ward; }
 .brick { --g: #bfdcf3; --i: #13294b; --f: Brick; }
@@ -65,6 +69,8 @@ h2 { font: 800 clamp(1.7rem, 3vw, 2.4rem)/1.1 Display, sans-serif; letter-spacin
 .hero[data-w=airmail] { background: #f4e9d2; color: #1d2a4d; }
 .hero[data-w=hud] { background: #04170f; color: #4be892; }
 .hero[data-w=case] { background: #b98048; color: #1c1008; }
+.hero[data-w=dragon] { background: #c43a22; color: #fff2d8; }
+.hero[data-w=denim] { background: #1b2a4c; color: #ffc848; }
 .hero[data-w=shop] { background: #0f4a4a; color: #f8e9d0; }
 .hero[data-w=ward] { background: #d9f0ec; color: #0b5a5a; }
 .hero[data-w=brick] { background: #ffc91f; color: #13294b; }
@@ -79,7 +85,7 @@ h1 { font: 800 clamp(3.9rem, 9.8vw, 9.4rem)/1.02 Display, sans-serif; letter-spa
 .aim { font: 500 clamp(1.3rem, 2.2vw, 1.9rem)/1.25 Display, sans-serif; letter-spacing: -.01em; margin: 26px 0 14px; max-width: 27em; }
 .sub { max-width: 36em; margin-bottom: 14px; }
 .me { align-self: end; justify-self: end; width: auto; height: clamp(360px, 68svh, 638px); margin-bottom: -2px; object-fit: contain; object-position: 100% 100%; }
-.strip { position: relative; display: grid; grid-template-columns: repeat(10, 1fr); background: #fff; gap: 4px; padding: 4px 0; }
+.strip { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); background: #fff; gap: 4px; padding: 4px 0; }
 .strip a { position: relative; transition: transform .3s cubic-bezier(.2, .9, .3, 1.3); }
 .strip img { width: 100%; }
 .strip a:hover, .strip a:focus-visible { transform: scale(1.55) translateY(-14%); z-index: 2; box-shadow: 0 0 0 3px #fff; }
@@ -140,7 +146,7 @@ main > .wrap { padding-top: 88px; }
 main > .wrap > h2 { margin-bottom: 26px; }
 .posters { display: grid; grid-template-columns: 2111fr 1555fr 1555fr; gap: 24px; align-items: start; }
 .posters.two { grid-template-columns: 2fr 1fr; margin-top: 12px; }
-.posters.one { grid-template-columns: 1fr 1fr; margin-top: 12px; }
+.posters.one { grid-template-columns: 1fr 1fr 1fr; margin-top: 12px; }
 .posters a { font-weight: 700; } .posters span { display: block; padding: 12px 0; }
 .posters img { width: 100%; outline: 1px solid var(--line); transition: transform .25s; } .posters a:hover img { transform: translateY(-4px); }
 .rows { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 56px; }
@@ -166,7 +172,7 @@ dialog button { position: absolute; right: 10px; top: 10px; font: 700 1rem Text,
   .hero { min-height: 0; } .hero nav { gap: 0 20px; padding: 8px 0; }
   .stage { grid-template-columns: 1fr; gap: 0; } .intro { padding: 12px 0 18px; }
   .me { height: 300px; justify-self: center; object-position: 50% 100%; }
-  .strip { grid-template-columns: repeat(5, 1fr); padding: 4px 0; }
+  .strip { grid-template-columns: repeat(4, 1fr); padding: 4px 0; }
   .strip a:hover { transform: none; box-shadow: none; }
   .about, main > .wrap { padding-top: 60px; } .ask { padding: 60px 0 26px; }
   .comic .words, .case .words { padding: 24px 20px; }
@@ -194,7 +200,7 @@ dialog button { position: absolute; right: 10px; top: 10px; font: 700 1rem Text,
     </div>
     <img class="me" src="images/portrait.webp?v=2" width="820" height="900" alt="Portrait photo of Dao Sy Duy Minh">
   </div>
-  <div class="strip" role="group" aria-label="Ten papers, ten films">
+  <div class="strip" role="group" aria-label="Twelve papers, twelve films">
       <a href="#payoff-scaling" data-w="comic" style="--n:0"><img src="films/payoff-scaling-title.jpg" width="480" height="270" alt="Payoff Scaling"></a>
       <a href="#collective-risk" data-w="arcade" style="--n:1"><img src="films/collective-risk-title.jpg" width="480" height="270" alt="Cooperation Without Adaptation"></a>
       <a href="#disca" data-w="airmail" style="--n:2"><img src="films/disca-title.jpg" width="480" height="270" alt="DISCA"></a>
@@ -205,6 +211,8 @@ dialog button { position: absolute; right: 10px; top: 10px; font: 700 1rem Text,
       <a href="#pr-triage" data-w="ward" style="--n:7"><img src="films/pr-triage-title.jpg" width="480" height="270" alt="PR Triage"></a>
       <a href="#llm-game-theory" data-w="cards" style="--n:8"><img src="films/llm-game-theory-title.jpg" width="480" height="270" alt="LLM Agents and Game Theory"></a>
       <a href="#memres" data-w="shop" style="--n:9"><img src="films/memres-title.jpg" width="480" height="270" alt="MEMRES"></a>
+      <a href="#roadfury" data-w="dragon" style="--n:10"><img src="films/roadfury-title.jpg" width="480" height="270" alt="RoadFury"></a>
+      <a href="#ai-race" data-w="denim" style="--n:11"><img src="films/ai-race-title.jpg" width="480" height="270" alt="Humans Are More Diverse"></a>
   </div>
 </header>
 
@@ -355,6 +363,26 @@ dialog button { position: absolute; right: 10px; top: 10px; font: 700 1rem Text,
     <p class="authors">Trung-Kiet Huynh, <strong>Duy-Minh Dao-Sy</strong>, et al.</p>
     <p class="go"><a href="https://arxiv.org/abs/2512.07462">arXiv</a> <a href="https://technoob05.github.io/llm-game-theory-page/">Project page</a></p>
   </article>
+  <article class="tile dragon" id="roadfury">
+    <a class="screen" href="https://technoob05.github.io/roadfury-page/assets/roadfury.mp4" data-film="RoadFury" aria-label="Watch the RoadFury film, 2:23">
+        <video src="films/roadfury.mp4" poster="films/roadfury.jpg" width="960" height="540" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+        <span class="play"><i></i>Watch the film <b>2:23</b></span>
+      </a>
+    <p class="venue">IEEE ICST 2026, Self-Driving Car Testing Track, co-first author</p>
+    <h3>RoadFury at the ICST 2026 Tool Competition, Self-Driving Car Testing Track</h3>
+    <p class="authors">Chi-Nguyen Tran, <strong>Dao Sy Duy Minh</strong>, Huynh Trung Kiet, Phu-Hoa Pham, Nguyen Lam Phu Quy</p>
+    <p class="go"><a href="https://doi.org/10.1109/icst69053.2026.00071">DOI</a> <a href="https://technoob05.github.io/roadfury-page/">Project page</a> <a href="https://technoob05.github.io/roadfury-page/assets/poster.pdf">Poster</a> <a href="https://github.com/chisngyen/sdc-test-prioritization-novel">Code</a></p>
+  </article>
+  <article class="tile denim" id="ai-race">
+    <a class="screen" href="https://technoob05.github.io/ai-race-page/assets/ai-race.mp4" data-film="Humans Are More Diverse" aria-label="Watch the Humans Are More Diverse film, 2:27">
+        <video src="films/ai-race.mp4" poster="films/ai-race.jpg" width="960" height="540" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+        <span class="play"><i></i>Watch the film <b>2:27</b></span>
+      </a>
+    <p class="venue">Preprint, arXiv 2026, co-first author</p>
+    <h3>Humans Are More Diverse: Frontier LLMs Show Extreme Policies in Idealised AI Development Races</h3>
+    <p class="authors">Phu-Hoa Pham, <strong>Duy-Minh Dao-Sy</strong>, Trung-Kiet Huynh, et al., The Anh Han</p>
+    <p class="go"><a href="https://arxiv.org/abs/2608.01193">arXiv</a> <a href="https://technoob05.github.io/ai-race-page/">Project page</a> <a href="https://technoob05.github.io/ai-race-page/assets/poster.pdf">Poster</a></p>
+  </article>
   <article class="tile wide shop" id="memres">
     <a class="screen" href="https://technoob05.github.io/memres-page/assets/memres.mp4" data-film="MEMRES" aria-label="Watch the MEMRES film, 2:39">
         <video src="films/memres.mp4" poster="films/memres.jpg" width="960" height="540" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
@@ -383,6 +411,8 @@ dialog button { position: absolute; right: 10px; top: 10px; font: 700 1rem Text,
   </div>
   <div class="posters one">
     <a href="https://technoob05.github.io/memres-page/assets/poster.pdf"><img src="posters/memres.jpg" width="1600" height="1132" loading="lazy" alt="MEMRES poster for FSE Companion 2026"><span>MEMRES, FSE Companion 2026 (PDF)</span></a>
+    <a href="https://technoob05.github.io/roadfury-page/assets/poster.pdf"><img src="posters/roadfury.jpg" width="1600" height="1132" loading="lazy" alt="RoadFury poster"><span>RoadFury, ICST 2026 (PDF)</span></a>
+    <a href="https://technoob05.github.io/ai-race-page/assets/poster.pdf"><img src="posters/ai-race.jpg" width="1600" height="1132" loading="lazy" alt="Humans Are More Diverse poster"><span>Humans Are More Diverse, arXiv 2026 (PDF)</span></a>
   </div>
 </section>
 
@@ -390,17 +420,15 @@ dialog button { position: absolute; right: 10px; top: 10px; font: 700 1rem Text,
   <h2 id="ho">Other publications and preprints</h2>
   <ul class="rows">
 <li><h3>Visual Robustness and Neural Alignment in a Shared Foraging Task: The Mouse vs. AI Benchmark</h3><p><strong>Dao Sy Duy Minh</strong> with co-authors</p><p class="note">NeurIPS 2026, Evaluations and Datasets Track. No public link yet. Related winning-solution report: <a href="https://arxiv.org/abs/2602.00982">Navigating Simply, Aligning Deeply: Winning Solutions for Mouse vs. AI 2025</a>.</p></li>
-<li><h3>RoadFury at the ICST 2026 Tool Competition, Self-Driving Car Testing Track</h3><p>Chi-Nguyen Tran, <strong>Dao Sy Duy Minh</strong>, Huynh Trung Kiet, Pham Phu Hoa, Nguyen Lam Phu Quy</p><p class="note">IEEE ICST 2026 / <a href="https://doi.org/10.1109/ICST69053.2026.00071">DOI</a></p></li>
 <li><h3>HCMUS RepeatedGames at SemEval-2026 Task 12: CausalRAG</h3><p><strong>Duy Minh Dao Sy</strong>, Nguyen Tran, Trung Kiet Huynh, Phu Quy Nguyen Lam, Phu-Hoa Pham</p><p class="note">SemEval 2026 / <a href="https://aclanthology.org/2026.semeval-1.59/">ACL Anthology</a></p></li>
 <li><h3>DRAGON: Dual-Encoder Retrieval with Guided Ontology Reasoning for Medical Normalization</h3><p><strong>Dao Sy Duy Minh</strong>, Nguyen Lam Phu Quy, Pham Phu Hoa, Tran Chi Nguyen, Huynh Trung Kiet, Truong Bao Tran</p><p class="note">ALTA 2025 / <a href="https://aclanthology.org/2025.alta-main.18/">ACL Anthology</a></p></li>
-<li><h3>Humans Are More Diverse: Frontier LLMs Show Extreme Policies in Idealised AI Development Races</h3><p>Phu Hoa Pham, <strong>Duy Minh Dao Sy</strong>, et al., The Anh Han</p><p class="note">Preprint, arXiv 2026 / <a href="https://arxiv.org/abs/2608.01193">arXiv</a></p></li>
   </ul>
 </section>
 
 <section class="wrap" id="news" aria-labelledby="hn">
   <h2 id="hn">News</h2>
   <ul class="dated">
-  <li><span class="date">Dec 2026</span><span>Ten papers now have a short film. <a href="#films">Pick one</a>.</span></li>
+  <li><span class="date">Dec 2026</span><span>Twelve papers now have a short film. <a href="#films">Pick one</a>.</span></li>
   <li><span class="date">Dec 2026</span><span>Cooperation Without Adaptation accepted to the AAMAS 2027 main track (Proceedings), as co-first author.</span></li>
   <li><span class="date">Dec 2026</span><span>WBPrior accepted at ICLR 2027, as first author.</span></li>
   <li><span class="date">Nov 2026</span><span>Our team HCMUS-TheFangs reached the semifinal (Top 12 of nearly 1,000 teams) of AI Thuc Chien 2026, a national AI competition broadcast on Vietnam Television (VTV).</span></li>
