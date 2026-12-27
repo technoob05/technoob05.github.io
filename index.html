@@ -95,6 +95,9 @@ h1 { font: 800 clamp(3.9rem, 9.8vw, 9.4rem)/1.02 Display, sans-serif; letter-spa
 .lead { font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.5; }
 .more p + p { margin-top: 14px; }
 .ask { padding: 88px 0 36px; font-size: clamp(2rem, 4.6vw, 3.8rem); letter-spacing: -.035em; max-width: 1280px; text-wrap: balance; }
+.preview-settings { display: flex; justify-content: flex-end; margin-bottom: 16px; }
+#preview-motion { font: 700 .95rem/1.4 Text, sans-serif; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 4px; padding: 10px 14px; cursor: pointer; }
+#preview-motion[hidden] { display: none; }
 
 .band { background: var(--g); color: var(--i); padding: 76px 0; scroll-margin-top: 0; }
 .band .wrap { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; align-items: center; }
@@ -226,6 +229,7 @@ dialog button { position: absolute; right: 10px; top: 10px; font: 700 1rem Text,
 
 <section id="films" aria-labelledby="q1">
   <h2 class="wrap ask" id="q1">Do language-model agents respond to what is at stake?</h2>
+  <div class="wrap preview-settings"><button id="preview-motion" type="button" hidden>Pause film previews</button></div>
 <article class="band comic" id="payoff-scaling">
   <div class="wrap">
     <div class="film">
@@ -482,7 +486,8 @@ dialog button { position: absolute; right: 10px; top: 10px; font: 700 1rem Text,
 <dialog id="cinema" aria-label="Film"><video controls playsinline></video><form method="dialog"><button>Close</button></form></dialog>
 <script>
 (() => {
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  let previewsPaused = motionPreference.matches;
   const hero = document.querySelector('.hero'), box = document.getElementById('cinema'), film = box.querySelector('video');
   document.querySelectorAll('.strip a').forEach(a => {
     const on = () => { hero.dataset.w = a.dataset.w; }, off = () => { delete hero.dataset.w; };
@@ -492,23 +497,49 @@ dialog button { position: absolute; right: 10px; top: 10px; font: 700 1rem Text,
     a.addEventListener('blur', off);
   });
   const loops = [...document.querySelectorAll('.screen video')];
-  if (!calm && 'IntersectionObserver' in window) {
+  const motion = document.getElementById('preview-motion');
+  const supported = 'IntersectionObserver' in window;
+  const updatePreview = v => {
+    if (supported && v.dataset.seen && !previewsPaused && !box.open && !document.hidden) {
+      v.play().catch(() => {});
+    } else {
+      v.pause();
+    }
+  };
+  const updatePreviews = () => {
+    motion.textContent = previewsPaused ? 'Resume film previews' : 'Pause film previews';
+    loops.forEach(updatePreview);
+  };
+  if (supported) {
+    motion.hidden = false;
+    motion.addEventListener('click', () => {
+      previewsPaused = !previewsPaused;
+      updatePreviews();
+    });
     const io = new IntersectionObserver(es => es.forEach(e => {
       e.target.dataset.seen = e.isIntersecting ? 1 : '';
-      if (e.isIntersecting && !box.open) e.target.play().catch(() => {}); else e.target.pause();
+      updatePreview(e.target);
     }), { threshold: .35 });
     loops.forEach(v => io.observe(v));
+    const preferMotion = e => {
+      if (e.matches) previewsPaused = true;
+      updatePreviews();
+    };
+    if (motionPreference.addEventListener) motionPreference.addEventListener('change', preferMotion);
+    else if (motionPreference.addListener) motionPreference.addListener(preferMotion);
+    document.addEventListener('visibilitychange', updatePreviews);
+    updatePreviews();
   }
   document.querySelectorAll('.screen').forEach(a => a.addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || !box.showModal) return;
     e.preventDefault();
     box.setAttribute('aria-label', a.dataset.film + ' film');
-    film.src = a.href; box.showModal(); loops.forEach(v => v.pause()); film.play().catch(() => {});
+    film.src = a.href; box.showModal(); updatePreviews(); film.play().catch(() => {});
   }));
   box.addEventListener('click', e => { if (e.target === box) box.close(); });
   box.addEventListener('close', () => {
     film.pause(); film.removeAttribute('src'); film.load();
-    if (!calm) loops.forEach(v => { if (v.dataset.seen) v.play().catch(() => {}); });
+    updatePreviews();
   });
 })();
 </script>
