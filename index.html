@@ -220,11 +220,11 @@ dialog button { position: absolute; right: 10px; top: 10px; font: 700 1rem Text,
     <img class="me" src="images/portrait.webp?v=2" width="820" height="900" alt="Portrait photo of Dao Sy Duy Minh">
   </div>
   <div class="strip" role="group" aria-label="Twelve papers, twelve films">
-      <a href="#payoff-scaling" data-w="comic" style="--n:0"><img src="films/payoff-scaling-title.jpg" width="480" height="270" alt="Payoff Scaling"></a>
-      <a href="#collective-risk" data-w="arcade" style="--n:1"><img src="films/collective-risk-title.jpg" width="480" height="270" alt="Cooperation Without Adaptation"></a>
-      <a href="#disca" data-w="airmail" style="--n:2"><img src="films/disca-title.jpg" width="480" height="270" alt="DISCA"></a>
-      <a href="#skypart" data-w="hud" style="--n:3"><img src="films/skypart-title-sr.jpg" width="480" height="270" alt="SkyPart"></a>
-      <a href="#wbprior" data-w="case" style="--n:4"><img src="films/wbprior-title.jpg" width="480" height="270" alt="WBPrior"></a>
+      <a href="#disca" data-w="airmail" style="--n:0"><img src="films/disca-title.jpg" width="480" height="270" alt="DISCA"></a>
+      <a href="#skypart" data-w="hud" style="--n:1"><img src="films/skypart-title-sr.jpg" width="480" height="270" alt="SkyPart"></a>
+      <a href="#wbprior" data-w="case" style="--n:2"><img src="films/wbprior-title.jpg" width="480" height="270" alt="WBPrior"></a>
+      <a href="#collective-risk" data-w="arcade" style="--n:3"><img src="films/collective-risk-title.jpg" width="480" height="270" alt="Cooperation Without Adaptation"></a>
+      <a href="#payoff-scaling" data-w="comic" style="--n:4"><img src="films/payoff-scaling-title.jpg" width="480" height="270" alt="Payoff Scaling"></a>
       <a href="#compose" data-w="brick" style="--n:5"><img src="films/compose-title.jpg" width="480" height="270" alt="COMPOSE"></a>
       <a href="#mist" data-w="forest" style="--n:6"><img src="films/mist-title.jpg" width="480" height="270" alt="MIST"></a>
       <a href="#pr-triage" data-w="ward" style="--n:7"><img src="films/pr-triage-title.jpg" width="480" height="270" alt="PR Triage"></a>
@@ -257,48 +257,8 @@ dialog button { position: absolute; right: 10px; top: 10px; font: 700 1rem Text,
 
 <section id="selected-research" aria-labelledby="selected-title">
   <h2 class="wrap ask" id="selected-title">Selected Research</h2>
-  <h3 class="wrap question">Do language-model agents respond to what is at stake?</h3>
+  <h3 class="wrap question">Can language models better reflect local preferences?</h3>
   <div class="wrap preview-settings"><button id="preview-motion" type="button" hidden>Pause film previews</button></div>
-<article class="band comic" id="payoff-scaling">
-  <div class="wrap">
-    <div class="film">
-      <a class="screen" href="https://technoob05.github.io/payoff-scaling-page/assets/payoff-scaling.mp4" data-film="Payoff Scaling" aria-label="Watch the Payoff Scaling film, 1:46">
-        <video src="films/payoff-scaling.mp4" poster="films/payoff-scaling.jpg" width="960" height="540" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-        <span class="play"><i></i>Watch the film <b>1:46</b></span>
-      </a>
-    </div>
-    <div class="words">
-      <p class="venue"><em>Interface Focus</em> (Royal Society, accepted) · Equal contribution</p>
-      <h4>Payoff Scaling Shapes Cooperation in LLM Agents across Languages</h4>
-      <p class="research-question">Does the size of a payoff affect cooperation when the incentives stay the same?</p>
-      <p class="blurb">We scaled the payoffs of a repeated Prisoner's Dilemma without changing its strategic incentives. Across 10,000 paired games in five languages, scaling changed cooperation in different directions across models.</p>
-      <p class="scope"><strong>Scope</strong> · Five commercial models in one repeated game.</p>
-      <p class="role"><strong>My role:</strong> Developed software, curated data, analysed results, and co-wrote the original draft.</p>
-      <p class="authors">The Anh Han, Trung-Kiet Huynh, <strong>Dao-Sy Duy-Minh</strong>, et al. The first three authors contributed equally.</p>
-      <p class="go"><a href="https://arxiv.org/abs/2601.19082">Paper</a> <a href="https://doi.org/10.5281/zenodo.23627009">Code &amp; data</a> <a href="https://technoob05.github.io/payoff-scaling-page/">Project page</a> <a href="https://technoob05.github.io/payoff-scaling-page/assets/poster.pdf">Poster</a></p>
-    </div>
-  </div>
-</article>
-<article class="band arcade" id="collective-risk">
-  <div class="wrap">
-    <div class="film">
-      <a class="screen" href="https://technoob05.github.io/collective-risk-page/assets/collective-risk.mp4" data-film="Cooperation Without Adaptation" aria-label="Watch the Cooperation Without Adaptation film, 2:00">
-        <video src="films/collective-risk.mp4" poster="films/collective-risk.jpg" width="960" height="540" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-        <span class="play"><i></i>Watch the film <b>2:00</b></span>
-      </a>
-    </div>
-    <div class="words">
-      <p class="venue"><em>AAMAS 2027</em>, Main Track · Co-first author</p>
-      <h4>Cooperation Without Adaptation: LLM Agents in a <span class="nb">Collective-Risk</span> Dilemma</h4>
-      <p class="research-question">Do agents change how much they contribute as the risk to the group rises?</p>
-      <p class="blurb">In self-play, four of five models gave roughly a fair share at every positive risk level. Several could identify the action with the higher expected payoff, yet their contributions changed little.</p>
-      <p class="scope"><strong>Scope</strong> · The study used one game and English prompts.</p>
-      <p class="role"><strong>My role:</strong> Built the game harness and ran the five models, carried out the evolutionary selection analysis, and wrote the paper.</p>
-      <p class="authors">Trung-Kiet Huynh, <strong>Dao Sy Duy Minh</strong>, Chi-Nguyen Tran, Phu-Hoa Pham, Phu-Quy Nguyen-Lam, Le Hong Trang, The Anh Han</p>
-      <p class="go"><a href="https://arxiv.org/abs/2610.22882">Paper</a> <a href="https://technoob05.github.io/collective-risk-page/">Project page</a> <a href="https://technoob05.github.io/collective-risk-page/assets/poster.pdf">Poster</a></p>
-    </div>
-  </div>
-</article>
 <article class="band airmail" id="disca">
   <div class="wrap">
     <div class="film">
@@ -319,7 +279,7 @@ dialog button { position: absolute; right: 10px; top: 10px; font: 700 1rem Text,
     </div>
   </div>
 </article>
-  <h3 class="wrap question next-question">How can robots recognise places when images degrade?</h4>
+  <h3 class="wrap question next-question">How can robots recognise places when images degrade?</h3>
 <article class="band hud flip" id="skypart">
   <div class="wrap">
     <div class="film">
@@ -360,6 +320,47 @@ dialog button { position: absolute; right: 10px; top: 10px; font: 700 1rem Text,
     </div>
   </div>
 </article>
+  <h3 class="wrap question next-question">Do language-model agents respond to what is at stake?</h3>
+<article class="band arcade" id="collective-risk">
+  <div class="wrap">
+    <div class="film">
+      <a class="screen" href="https://technoob05.github.io/collective-risk-page/assets/collective-risk.mp4" data-film="Cooperation Without Adaptation" aria-label="Watch the Cooperation Without Adaptation film, 2:00">
+        <video src="films/collective-risk.mp4" poster="films/collective-risk.jpg" width="960" height="540" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+        <span class="play"><i></i>Watch the film <b>2:00</b></span>
+      </a>
+    </div>
+    <div class="words">
+      <p class="venue"><em>AAMAS 2027</em>, Main Track · Co-first author</p>
+      <h4>Cooperation Without Adaptation: LLM Agents in a <span class="nb">Collective-Risk</span> Dilemma</h4>
+      <p class="research-question">Do agents change how much they contribute as the risk to the group rises?</p>
+      <p class="blurb">In self-play, four of five models gave roughly a fair share at every positive risk level. Several could identify the action with the higher expected payoff, yet their contributions changed little.</p>
+      <p class="scope"><strong>Scope</strong> · The study used one game and English prompts.</p>
+      <p class="role"><strong>My role:</strong> Built the game harness and ran the five models, carried out the evolutionary selection analysis, and wrote the paper.</p>
+      <p class="authors">Trung-Kiet Huynh, <strong>Dao Sy Duy Minh</strong>, Chi-Nguyen Tran, Phu-Hoa Pham, Phu-Quy Nguyen-Lam, Le Hong Trang, The Anh Han</p>
+      <p class="go"><a href="https://arxiv.org/abs/2610.22882">Paper</a> <a href="https://technoob05.github.io/collective-risk-page/">Project page</a> <a href="https://technoob05.github.io/collective-risk-page/assets/poster.pdf">Poster</a></p>
+    </div>
+  </div>
+</article>
+<article class="band comic" id="payoff-scaling">
+  <div class="wrap">
+    <div class="film">
+      <a class="screen" href="https://technoob05.github.io/payoff-scaling-page/assets/payoff-scaling.mp4" data-film="Payoff Scaling" aria-label="Watch the Payoff Scaling film, 1:46">
+        <video src="films/payoff-scaling.mp4" poster="films/payoff-scaling.jpg" width="960" height="540" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+        <span class="play"><i></i>Watch the film <b>1:46</b></span>
+      </a>
+    </div>
+    <div class="words">
+      <p class="venue"><em>Interface Focus</em> (Royal Society, accepted) · Equal contribution</p>
+      <h4>Payoff Scaling Shapes Cooperation in LLM Agents across Languages</h4>
+      <p class="research-question">Does the size of a payoff affect cooperation when the incentives stay the same?</p>
+      <p class="blurb">We scaled the payoffs of a repeated Prisoner's Dilemma without changing its strategic incentives. Across 10,000 paired games in five languages, scaling changed cooperation in different directions across models.</p>
+      <p class="scope"><strong>Scope</strong> · Five commercial models in one repeated game.</p>
+      <p class="role"><strong>My role:</strong> Developed software, curated data, analysed results, and co-wrote the original draft.</p>
+      <p class="authors">Trung-Kiet Huynh, <strong>Dao Sy Duy Minh</strong>, et al., The Anh Han (<a href="https://arxiv.org/abs/2601.19082v2">preprint author order</a>).</p>
+      <p class="go"><a href="https://arxiv.org/html/2601.19082v3">Accepted manuscript</a> <a href="https://doi.org/10.5281/zenodo.23627009">Code &amp; data</a> <a href="https://technoob05.github.io/payoff-scaling-page/">Project page</a> <a href="https://technoob05.github.io/payoff-scaling-page/assets/poster.pdf">Poster</a></p>
+    </div>
+  </div>
+</article>
 </section>
 
 <section class="wrap" id="publications" aria-labelledby="publications-title">
@@ -396,11 +397,11 @@ dialog button { position: absolute; right: 10px; top: 10px; font: 700 1rem Text,
 <section id="films" aria-labelledby="films-title">
   <h2 class="wrap ask" id="films-title">Research Films</h2>
   <ul class="wrap go selected-films" aria-label="Films for the selected papers">
-    <li><a href="#payoff-scaling">Payoff Scaling</a></li>
-    <li><a href="#collective-risk">Cooperation Without Adaptation</a></li>
     <li><a href="#disca">DISCA</a></li>
     <li><a href="#skypart">SkyPart</a></li>
     <li><a href="#wbprior">WBPrior</a></li>
+    <li><a href="#collective-risk">Cooperation Without Adaptation</a></li>
+    <li><a href="#payoff-scaling">Payoff Scaling</a></li>
   </ul>
   <div class="tiles">
   <article class="tile brick" id="compose">
@@ -500,7 +501,8 @@ dialog button { position: absolute; right: 10px; top: 10px; font: 700 1rem Text,
   <section id="experience">
     <h2>Research &amp; Industry Experience</h2>
     <ul class="exp">
-      <li><strong>Research and Development Engineer</strong>, CompactAI, Ho Chi Minh City<span class="when">Feb 2026 to present</span>Edge AI for drones, in a joint project with Realtime Robotics.</li>
+      <li><strong>Researcher</strong>, Compact AI, Ho Chi Minh City<br>Robust visual perception for drones.</li>
+      <li><strong>Research and Development Engineer</strong>, Realtime Robotics, Ho Chi Minh City<br>Edge AI for drones.</li>
       <li><strong>Research Assistant</strong>, Software Engineering Lab, VNUHCM-University of Science<span class="when">2026 to present</span>Working with Assoc. Prof. Nguyen Van Vu.</li>
       <li><strong>Member</strong>, <a href="https://www.fit.hcmus.edu.vn/research/g/laboratory-for-multi-agent-and-trustworthy-artificial-intelligence">Laboratory for Multi-Agent and Trustworthy Artificial Intelligence</a>, VNUHCM-University of Science</li>
     </ul>
