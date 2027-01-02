@@ -1,0 +1,33 @@
+@font-face{font-family:BV;src:url(font/BeVietnamPro-Medium.ttf);font-weight:500}
+@font-face{font-family:BV;src:url(font/BeVietnamPro-ExtraBold.ttf);font-weight:800}
+:root{color-scheme:dark;--night:#120d18;--card:#211829;--line:#47364f;--ink:#f6ecd4;--soft:#c9bba8;--red:#ff4b2e;--gold:#ffb347}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--ink);font:500 17px/1.5 BV,system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:14px 18px 48px;display:grid;gap:18px}
+.stage{max-width:430px;width:100%;margin:auto}
+#map svg{display:block;width:100%;height:auto;max-height:56dvh;font-family:BV}
+.clock{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.clock b{font-size:60px;font-weight:800;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums;display:block}
+.clock.late b{color:var(--red)}
+.clock span{color:var(--soft);font-size:15px}
+#bread svg{width:112px;height:auto;display:block}
+#say{min-height:5.2em;margin:14px 0}
+#say h1,h2{font-size:27px;line-height:1.2;font-weight:800;margin:0 0 6px;text-wrap:balance}
+p{margin:0 0 10px}
+#act{display:grid;gap:10px}
+button{font:800 17px/1.25 BV,sans-serif;min-height:52px;padding:12px 18px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);text-align:left;cursor:pointer}
+button.main{background:var(--red);border-color:var(--red);color:#1b0703}
+button:hover{border-color:var(--gold)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#free{border-top:2px solid var(--line);margin-top:22px;padding-top:18px}
+label{display:block;margin:12px 0;font-weight:800}
+output{float:right;color:var(--gold)}
+input[type=range]{display:block;width:100%;height:34px;accent-color:var(--red)}
+.bar{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:10px;margin:8px 0;font-size:15px}
+.bar i{display:block;height:30px;border-radius:7px;background:#57406a;min-width:72px;font:800 15px/30px BV,sans-serif;padding-left:10px;white-space:nowrap}
+.bar i.cut{background:var(--red);color:#1b0703}
+#verdict{font-weight:800}
+details{color:var(--soft);font-size:15px;margin-top:14px}summary{cursor:pointer;min-height:36px}a{color:var(--gold)}
+@media(min-width:860px){main{grid-template-columns:430px 1fr;align-items:start;gap:48px;padding-top:36px}.stage{position:sticky;top:24px}#map svg{max-height:86dvh}}

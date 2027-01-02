@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đường tắt: bạn có chặn nó không?</title>
+<meta name="description" content="Bốn mươi xe bánh mì, hai lối, một đường tắt. Thử xem vì sao thêm đường mà ai cũng trễ hơn.">
+<meta property="og:title" content="Đường tắt: bạn có chặn nó không?">
+<meta property="og:description" content="Làng mở thêm đường, ai cũng tới trễ. Thử xem vì sao.">
+<meta property="og:image" content="https://technoob05.github.io/duong-tat/bia.jpg">
+<meta property="og:url" content="https://technoob05.github.io/duong-tat/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="choi.css">
+<main>
+<div class="stage">
+<div id="map"></div>
+</div>
+<section class="side">
+<div class="clock"><div><b id="time"></b><span>phút, trung bình mỗi xe</span></div><div id="bread" role="img"></div></div>
+<div id="say" aria-live="polite"></div>
+<div id="act"></div>
+<div id="free" hidden>
+<h2>Giờ làng này là của bạn</h2>
+<label>Số xe <output id="o-cars"></output><input id="cars" type="range" min="4" max="80" step="2"></label>
+<label>Đường lớn mất <output id="o-wide"></output><input id="wide" type="range" min="10" max="45" step="5"></label>
+<label>Đường tắt mất <output id="o-cut"></output><input id="cut" type="range" min="0" max="15" step="1"></label>
+<div id="bars"></div>
+<p id="verdict" aria-live="polite"></p>
+<details><summary>Luật của làng này</summary><p>Hẻm mất (số xe trong hẻm chia 2) phút. Đường lớn lúc nào cũng mất chừng đó. Xe đổi lối khi đổi một mình mà nhanh hơn, và dừng khi không ai muốn đổi nữa. Bánh nguội sau 38 phút là luật của truyện.</p><p>Đây là làng bịa với luật đơn giản, không phải số đo giao thông thật. Hiện tượng này tên là nghịch lý Braess, do Dietrich Braess mô tả năm 1968. <a href="https://en.wikipedia.org/wiki/Braess%27s_paradox">Đọc thêm</a></p></details>
+</div>
+</section>
+</main>
+<script src="model.js"></script>
+<script src="map.js"></script>
+<script src="choi.js"></script>
+</html>
