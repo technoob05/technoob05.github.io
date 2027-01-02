@@ -38,6 +38,18 @@ a{color:inherit}
 .price .small{color:#3d3300}
 ul.limits{padding-left:20px}ul.limits li{margin-bottom:6px}
 footer{background:#04181c;color:#cfe9ee}
+.brief{max-width:760px;display:grid;gap:16px;margin-top:24px}
+.brief label{display:block;font-weight:600;margin-bottom:4px}
+.brief textarea,.brief select{display:block;width:100%;border:1px solid var(--mut);border-radius:8px;background:var(--bg);color:var(--ink);padding:12px;font:inherit}
+.brief textarea{min-height:84px;resize:vertical}
+.brief select{min-height:44px}
+.brief-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.brief button{font:600 1rem Inter,system-ui,sans-serif;cursor:pointer;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);padding:10px 16px;min-height:44px}
+.brief button:disabled{opacity:.5;cursor:not-allowed}
+.brief :focus-visible,.manual-contact:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+.brief[hidden],.brief [hidden]{display:none}
+#brief-status{min-height:1.5em}
+#brief-output{min-height:180px}
 @media(max-width:820px){.hero .in,.price .in{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
@@ -115,9 +127,88 @@ footer{background:#04181c;color:#cfe9ee}
 <section class="band" id="start" style="background:var(--soft)"><div class="in">
  <h2>Start with a short description</h2>
  <p>The request form asks five things: what the agent or workflow should do, what goes wrong, how often, which tools and models it uses, and whether I can see the code. I reply within two working days with yes, no, or a question.</p>
- <p class="small">The request form opens here soon.</p>
+ <p id="brief-privacy" class="small">Prepare a short brief here, then copy or download it. The form does not send anything, save your answers, or open a message. Do not enter your name, contact details, passwords, API keys, private code, chat logs or customer data. Describe the issue in plain words and share only material you have permission to share.</p>
+ <form class="brief" id="brief-form" hidden aria-describedby="brief-privacy">
+  <div><label for="expected">1. What should the agent or workflow do?</label><textarea id="expected" maxlength="500" required placeholder="A short, expected result"></textarea></div>
+  <div><label for="actual">2. What goes wrong?</label><textarea id="actual" maxlength="1000" required placeholder="Describe the failure without logs or secrets"></textarea></div>
+  <div><label for="frequency">3. How often does it happen?</label><textarea id="frequency" maxlength="200" required placeholder="Every run, sometimes, or not yet known"></textarea></div>
+  <div><label for="tools">4. Which tools and models does it use?</label><textarea id="tools" maxlength="300" required placeholder="Tool and model names, versions if known"></textarea></div>
+  <div><label for="access">5. Can I see the code?</label><select id="access" required>
+   <option value="">Choose one</option><option value="Public repository">Public repository</option><option value="Sanitized excerpt or minimal reproduction">Sanitized excerpt or minimal reproduction</option><option value="Private copy may be shared later by agreement">Private copy may be shared later by agreement</option><option value="No code access yet">No code access yet</option>
+  </select></div>
+  <div class="brief-actions"><button type="submit">Prepare brief</button></div>
+  <p id="brief-status" role="status" aria-live="polite"></p>
+  <div id="brief-result" hidden>
+   <label for="brief-output">Your brief (review it before sharing)</label><textarea id="brief-output" readonly></textarea>
+   <div class="brief-actions"><button id="brief-copy" type="button" disabled>Copy brief</button><button id="brief-download" type="button" disabled>Download text file</button></div>
+  </div>
+ </form>
+ <noscript><p>JavaScript is off. You can write the five answers above in your own notes and share them manually.</p></noscript>
+ <p><a class="manual-contact" href="https://www.linkedin.com/in/loser1">Contact me manually on LinkedIn</a> after reviewing your brief. Opening the profile does not send your answers.</p>
 </div></section>
 
 <footer class="band"><div class="in"><p class="small" style="color:#9fc7ce">Built by a computer science student who works on AI agent research and open-source tools for coding agents.</p></div></footer>
+<script>
+(() => {
+ const fields=[["expected","Expected result",500],["actual","What goes wrong",1000],["frequency","Frequency",200],["tools","Tools and models",300],["access","Code access",60]];
+ const accessChoices=new Set(["Public repository","Sanitized excerpt or minimal reproduction","Private copy may be shared later by agreement","No code access yet"]);
+ // A conservative warning for common credential/contact patterns, not a guarantee that text is safe.
+ const sensitive=/-----BEGIN [A-Z ]*PRIVATE KEY-----|\b(gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-(?:ant-)?[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{25,})\b|\b(?:password|api[_ -]?key|access[_ -]?token|secret)\s*[:=]\s*["']?[^\s"']{8,}|\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i;
+ function compose(values) {
+  const parts=[];
+  for(const [id,label,max] of fields){
+   const text=String(values[id]??"").trim();
+   if(!text)throw Error("Please complete: "+label+".");
+   if(text.length>max)throw Error(label+" is too long. Keep it under "+max+" characters.");
+   if(sensitive.test(text))throw Error("Possible secret or contact detail in "+label+". Remove it before preparing the brief.");
+   if(id==="access"&&!accessChoices.has(text))throw Error("Choose a code access option.");
+   parts.push(label+":\n"+text);
+  }
+  return "AI agent fix: brief\n\n"+parts.join("\n\n");
+ }
+ const $=id=>document.getElementById(id);
+ const form=$("brief-form"), status=$("brief-status"), result=$("brief-result"), output=$("brief-output"), copy=$("brief-copy"), download=$("brief-download");
+ function clear(){
+  output.value=""; result.hidden=true; copy.disabled=true; download.disabled=true; status.textContent="";
+ }
+ form.addEventListener("input",clear);
+ form.addEventListener("change",clear);
+ form.addEventListener("submit",e=>{
+  e.preventDefault(); clear();
+  try{
+   output.value=compose(Object.fromEntries(fields.map(([id])=>[id,$(id).value])));
+   result.hidden=false; copy.disabled=false; download.disabled=false;
+   status.textContent="Brief ready. Check it for private details before sharing.";
+   output.focus();
+  }catch(error){status.textContent=error.message;}
+ });
+ copy.addEventListener("click",async()=>{
+  if(!output.value)return;
+  const text=output.value;
+  try{
+   if(!navigator.clipboard?.writeText)throw Error("Clipboard unavailable");
+   await navigator.clipboard.writeText(text);
+   if(output.value===text)status.textContent="Copied. Paste it manually when you are ready.";
+  }catch{
+   if(output.value!==text)return;
+   output.focus(); output.select();
+   status.textContent="Automatic copy unavailable. The brief is selected; copy it manually.";
+  }
+ });
+ download.addEventListener("click",()=>{
+  if(!output.value)return;
+  let url;
+  try{
+   url=URL.createObjectURL(new Blob([output.value],{type:"text/plain;charset=utf-8"}));
+   const a=document.createElement("a"); a.href=url; a.download="ai-agent-fix-brief.txt"; a.click();
+   status.textContent="Download prepared. Nothing has been sent.";
+  }catch{
+   output.focus(); output.select();
+   status.textContent="Download unavailable. The brief is selected; copy it manually.";
+  }finally{if(url)setTimeout(()=>URL.revokeObjectURL(url),1000);}
+ });
+ clear(); form.hidden=false;
+})();
+</script>
 </body>
 </html>
